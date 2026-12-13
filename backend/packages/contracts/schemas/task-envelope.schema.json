@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contentos.local/schemas/task-envelope.v1.json",
+  "title": "TaskEnvelope v1",
+  "description": "Handed to workers by POST /internal/tasks/claim. Mirrored by contentos_worker.contracts.TaskEnvelope and core_api::queue::TaskEnvelope.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "task_id", "job_id", "workspace_id", "stage", "capability", "attempt",
+               "lease_token", "lease_until", "input", "idempotency_key"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "task_id": { "type": "string", "format": "uuid" },
+    "job_id": { "type": "string", "format": "uuid" },
+    "workspace_id": { "type": "string", "format": "uuid" },
+    "stage": { "enum": ["research", "script", "storyboard", "assets", "render", "qc"] },
+    "capability": { "enum": ["ai", "media"] },
+    "attempt": { "type": "integer", "minimum": 1 },
+    "lease_token": { "type": "string", "format": "uuid" },
+    "lease_until": { "type": "string", "format": "date-time" },
+    "idempotency_key": { "type": "string" },
+    "agent": {
+      "description": "Agent version pinned at enqueue (ADR 0002). Null for tasks created before the agent registry. Never carries secrets.",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["version_id", "agent_id", "slug", "version", "allowed_tools", "prompt_versions", "timeout_seconds"],
+      "properties": {
+        "version_id": { "type": "string", "format": "uuid" },
+        "agent_id": { "type": "string", "format": "uuid" },
+        "slug": { "type": "string" },
+        "version": { "type": "integer", "minimum": 1 },
+        "allowed_tools": { "type": "array", "items": { "type": "string" } },
+        "prompt_versions": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 1 } },
+        "timeout_seconds": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["topic", "format", "language", "target_seconds"],
+      "properties": {
+        "topic": { "type": "string" },
+        "format": { "type": "string" },
+        "language": { "type": "string" },
+        "target_seconds": { "type": "integer" },
+        "platforms": { "type": "array", "items": { "type": "string" } },
+        "simulate": { "type": ["object", "null"] },
+        "upstream": { "type": "object", "additionalProperties": { "type": "object" } }
+      }
+    }
+  }
+}

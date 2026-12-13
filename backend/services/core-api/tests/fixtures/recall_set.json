@@ -1,0 +1,1057 @@
+{
+ "about": "Labelled recall set (plan \u00a79.3): 25 topics x 4 items from 4 creators, 2 queries each (direct and paraphrased). Recall@12 below 0.6 is the gate for adding vectors.",
+ "corpus": [
+  {
+   "id": "t00-0",
+   "creator": "c0",
+   "title": "WhatsApp flows that recover abandoned carts",
+   "description": "A short video: whatsapp flows that recover abandoned carts."
+  },
+  {
+   "id": "t00-1",
+   "creator": "c1",
+   "title": "Recover abandoned carts with one WhatsApp message",
+   "description": "A short video: recover abandoned carts with one whatsapp message."
+  },
+  {
+   "id": "t00-2",
+   "creator": "c2",
+   "title": "Abandoned cart recovery: WhatsApp vs email",
+   "description": "A short video: abandoned cart recovery: whatsapp vs email."
+  },
+  {
+   "id": "t00-3",
+   "creator": "c3",
+   "title": "My WhatsApp cart recovery flow made 3x more sales",
+   "description": "A short video: my whatsapp cart recovery flow made 3x more sales."
+  },
+  {
+   "id": "t01-0",
+   "creator": "c0",
+   "title": "Spot Meta ads creative fatigue before ROAS drops",
+   "description": "A short video: spot meta ads creative fatigue before roas drops."
+  },
+  {
+   "id": "t01-1",
+   "creator": "c1",
+   "title": "Creative fatigue is killing your Meta ads",
+   "description": "A short video: creative fatigue is killing your meta ads."
+  },
+  {
+   "id": "t01-2",
+   "creator": "c2",
+   "title": "When to refresh Meta ad creatives",
+   "description": "A short video: when to refresh meta ad creatives."
+  },
+  {
+   "id": "t01-3",
+   "creator": "c3",
+   "title": "Meta ads: the creative fatigue checklist",
+   "description": "A short video: meta ads: the creative fatigue checklist."
+  },
+  {
+   "id": "t02-0",
+   "creator": "c0",
+   "title": "How we cut CAC by 40 percent",
+   "description": "A short video: how we cut cac by 40 percent."
+  },
+  {
+   "id": "t02-1",
+   "creator": "c1",
+   "title": "Lower your CAC with better creative testing",
+   "description": "A short video: lower your cac with better creative testing."
+  },
+  {
+   "id": "t02-2",
+   "creator": "c2",
+   "title": "CAC is too high? Fix these three things",
+   "description": "A short video: cac is too high? fix these three things."
+  },
+  {
+   "id": "t02-3",
+   "creator": "c3",
+   "title": "Reducing customer acquisition cost (CAC) for D2C",
+   "description": "A short video: reducing customer acquisition cost (cac) for d2c."
+  },
+  {
+   "id": "t03-0",
+   "creator": "c0",
+   "title": "Automate lead routing with n8n",
+   "description": "A short video: automate lead routing with n8n."
+  },
+  {
+   "id": "t03-1",
+   "creator": "c1",
+   "title": "n8n vs Zapier for small teams",
+   "description": "A short video: n8n vs zapier for small teams."
+  },
+  {
+   "id": "t03-2",
+   "creator": "c2",
+   "title": "My first n8n workflow in ten minutes",
+   "description": "A short video: my first n8n workflow in ten minutes."
+  },
+  {
+   "id": "t03-3",
+   "creator": "c3",
+   "title": "Self-host n8n on a cheap server",
+   "description": "A short video: self-host n8n on a cheap server."
+  },
+  {
+   "id": "t04-0",
+   "creator": "c0",
+   "title": "Using AI agents to triage customer support",
+   "description": "A short video: using ai agents to triage customer support."
+  },
+  {
+   "id": "t04-1",
+   "creator": "c1",
+   "title": "An AI support agent that answers refunds",
+   "description": "A short video: an ai support agent that answers refunds."
+  },
+  {
+   "id": "t04-2",
+   "creator": "c2",
+   "title": "Customer support with AI agents: what broke",
+   "description": "A short video: customer support with ai agents: what broke."
+  },
+  {
+   "id": "t04-3",
+   "creator": "c3",
+   "title": "Build an AI agent for support tickets",
+   "description": "A short video: build an ai agent for support tickets."
+  },
+  {
+   "id": "t05-0",
+   "creator": "c0",
+   "title": "Cohort retention for D2C brands, explained",
+   "description": "A short video: cohort retention for d2c brands, explained."
+  },
+  {
+   "id": "t05-1",
+   "creator": "c1",
+   "title": "Read a cohort retention chart in 60 seconds",
+   "description": "A short video: read a cohort retention chart in 60 seconds."
+  },
+  {
+   "id": "t05-2",
+   "creator": "c2",
+   "title": "Why cohort retention beats repeat rate",
+   "description": "A short video: why cohort retention beats repeat rate."
+  },
+  {
+   "id": "t05-3",
+   "creator": "c3",
+   "title": "Cohort retention mistakes founders make",
+   "description": "A short video: cohort retention mistakes founders make."
+  },
+  {
+   "id": "t06-0",
+   "creator": "c0",
+   "title": "A weekly marketing report that writes itself",
+   "description": "A short video: a weekly marketing report that writes itself."
+  },
+  {
+   "id": "t06-1",
+   "creator": "c1",
+   "title": "Automate your weekly marketing report",
+   "description": "A short video: automate your weekly marketing report."
+  },
+  {
+   "id": "t06-2",
+   "creator": "c2",
+   "title": "The weekly marketing report template I use",
+   "description": "A short video: the weekly marketing report template i use."
+  },
+  {
+   "id": "t06-3",
+   "creator": "c3",
+   "title": "Stop building the weekly marketing report by hand",
+   "description": "A short video: stop building the weekly marketing report by hand."
+  },
+  {
+   "id": "t07-0",
+   "creator": "c0",
+   "title": "Clean your Google Ads search terms weekly",
+   "description": "A short video: clean your google ads search terms weekly."
+  },
+  {
+   "id": "t07-1",
+   "creator": "c1",
+   "title": "Google Ads search terms report: what to exclude",
+   "description": "A short video: google ads search terms report: what to exclude."
+  },
+  {
+   "id": "t07-2",
+   "creator": "c2",
+   "title": "Negative keywords from search terms in Google Ads",
+   "description": "A short video: negative keywords from search terms in google ads."
+  },
+  {
+   "id": "t07-3",
+   "creator": "c3",
+   "title": "Search terms wasting your Google Ads budget",
+   "description": "A short video: search terms wasting your google ads budget."
+  },
+  {
+   "id": "t08-0",
+   "creator": "c0",
+   "title": "How to brief UGC creators",
+   "description": "A short video: how to brief ugc creators."
+  },
+  {
+   "id": "t08-1",
+   "creator": "c1",
+   "title": "UGC creators: paying per video vs per result",
+   "description": "A short video: ugc creators: paying per video vs per result."
+  },
+  {
+   "id": "t08-2",
+   "creator": "c2",
+   "title": "Finding UGC creators for a small brand",
+   "description": "A short video: finding ugc creators for a small brand."
+  },
+  {
+   "id": "t08-3",
+   "creator": "c3",
+   "title": "UGC creators scripts that convert",
+   "description": "A short video: ugc creators scripts that convert."
+  },
+  {
+   "id": "t09-0",
+   "creator": "c0",
+   "title": "The email welcome series that sells",
+   "description": "A short video: the email welcome series that sells."
+  },
+  {
+   "id": "t09-1",
+   "creator": "c1",
+   "title": "Write a welcome series in one afternoon",
+   "description": "A short video: write a welcome series in one afternoon."
+  },
+  {
+   "id": "t09-2",
+   "creator": "c2",
+   "title": "Welcome series emails: 5 you need",
+   "description": "A short video: welcome series emails: 5 you need."
+  },
+  {
+   "id": "t09-3",
+   "creator": "c3",
+   "title": "Our email welcome series doubled first orders",
+   "description": "A short video: our email welcome series doubled first orders."
+  },
+  {
+   "id": "t10-0",
+   "creator": "c0",
+   "title": "Automating influencer outreach without spam",
+   "description": "A short video: automating influencer outreach without spam."
+  },
+  {
+   "id": "t10-1",
+   "creator": "c1",
+   "title": "Influencer outreach templates that get replies",
+   "description": "A short video: influencer outreach templates that get replies."
+  },
+  {
+   "id": "t10-2",
+   "creator": "c2",
+   "title": "Influencer outreach on a tight budget",
+   "description": "A short video: influencer outreach on a tight budget."
+  },
+  {
+   "id": "t10-3",
+   "creator": "c3",
+   "title": "Track influencer outreach in a sheet",
+   "description": "A short video: track influencer outreach in a sheet."
+  },
+  {
+   "id": "t11-0",
+   "creator": "c0",
+   "title": "Pricing experiments small brands can run safely",
+   "description": "A short video: pricing experiments small brands can run safely."
+  },
+  {
+   "id": "t11-1",
+   "creator": "c1",
+   "title": "Run a pricing experiment without losing customers",
+   "description": "A short video: run a pricing experiment without losing customers."
+  },
+  {
+   "id": "t11-2",
+   "creator": "c2",
+   "title": "Pricing experiments: anchor and decoy",
+   "description": "A short video: pricing experiments: anchor and decoy."
+  },
+  {
+   "id": "t11-3",
+   "creator": "c3",
+   "title": "What our pricing experiments taught us",
+   "description": "A short video: what our pricing experiments taught us."
+  },
+  {
+   "id": "t12-0",
+   "creator": "c0",
+   "title": "First-party data after third-party cookies",
+   "description": "A short video: first-party data after third-party cookies."
+  },
+  {
+   "id": "t12-1",
+   "creator": "c1",
+   "title": "Collect first-party data with quizzes",
+   "description": "A short video: collect first-party data with quizzes."
+  },
+  {
+   "id": "t12-2",
+   "creator": "c2",
+   "title": "First-party data strategy for D2C",
+   "description": "A short video: first-party data strategy for d2c."
+  },
+  {
+   "id": "t12-3",
+   "creator": "c3",
+   "title": "Why first-party data matters for ads",
+   "description": "A short video: why first-party data matters for ads."
+  },
+  {
+   "id": "t13-0",
+   "creator": "c0",
+   "title": "Attribution when every channel claims the sale",
+   "description": "A short video: attribution when every channel claims the sale."
+  },
+  {
+   "id": "t13-1",
+   "creator": "c1",
+   "title": "Marketing attribution models explained simply",
+   "description": "A short video: marketing attribution models explained simply."
+  },
+  {
+   "id": "t13-2",
+   "creator": "c2",
+   "title": "Post-purchase surveys for attribution",
+   "description": "A short video: post-purchase surveys for attribution."
+  },
+  {
+   "id": "t13-3",
+   "creator": "c3",
+   "title": "Attribution for Meta and Google together",
+   "description": "A short video: attribution for meta and google together."
+  },
+  {
+   "id": "t14-0",
+   "creator": "c0",
+   "title": "Building a content calendar from search demand",
+   "description": "A short video: building a content calendar from search demand."
+  },
+  {
+   "id": "t14-1",
+   "creator": "c1",
+   "title": "A content calendar for one person",
+   "description": "A short video: a content calendar for one person."
+  },
+  {
+   "id": "t14-2",
+   "creator": "c2",
+   "title": "Content calendar template for shorts",
+   "description": "A short video: content calendar template for shorts."
+  },
+  {
+   "id": "t14-3",
+   "creator": "c3",
+   "title": "Plan a month of content calendar in an hour",
+   "description": "A short video: plan a month of content calendar in an hour."
+  },
+  {
+   "id": "t15-0",
+   "creator": "c0",
+   "title": "Turn one webinar into ten short videos",
+   "description": "A short video: turn one webinar into ten short videos."
+  },
+  {
+   "id": "t15-1",
+   "creator": "c1",
+   "title": "Repurpose a webinar into a blog and shorts",
+   "description": "A short video: repurpose a webinar into a blog and shorts."
+  },
+  {
+   "id": "t15-2",
+   "creator": "c2",
+   "title": "Webinar repurposing workflow",
+   "description": "A short video: webinar repurposing workflow."
+  },
+  {
+   "id": "t15-3",
+   "creator": "c3",
+   "title": "What to cut from a webinar for shorts",
+   "description": "A short video: what to cut from a webinar for shorts."
+  },
+  {
+   "id": "t16-0",
+   "creator": "c0",
+   "title": "Landing page speed and conversion rate",
+   "description": "A short video: landing page speed and conversion rate."
+  },
+  {
+   "id": "t16-1",
+   "creator": "c1",
+   "title": "Make your landing page load in one second",
+   "description": "A short video: make your landing page load in one second."
+  },
+  {
+   "id": "t16-2",
+   "creator": "c2",
+   "title": "Landing page speed audit in five steps",
+   "description": "A short video: landing page speed audit in five steps."
+  },
+  {
+   "id": "t16-3",
+   "creator": "c3",
+   "title": "Slow landing page? Check these images",
+   "description": "A short video: slow landing page? check these images."
+  },
+  {
+   "id": "t17-0",
+   "creator": "c0",
+   "title": "Shopify apps we removed to grow",
+   "description": "A short video: shopify apps we removed to grow."
+  },
+  {
+   "id": "t17-1",
+   "creator": "c1",
+   "title": "The only Shopify apps a new store needs",
+   "description": "A short video: the only shopify apps a new store needs."
+  },
+  {
+   "id": "t17-2",
+   "creator": "c2",
+   "title": "Shopify apps that slow your store",
+   "description": "A short video: shopify apps that slow your store."
+  },
+  {
+   "id": "t17-3",
+   "creator": "c3",
+   "title": "Free Shopify apps worth installing",
+   "description": "A short video: free shopify apps worth installing."
+  },
+  {
+   "id": "t18-0",
+   "creator": "c0",
+   "title": "Get more customer reviews after delivery",
+   "description": "A short video: get more customer reviews after delivery."
+  },
+  {
+   "id": "t18-1",
+   "creator": "c1",
+   "title": "Customer reviews that increase conversion",
+   "description": "A short video: customer reviews that increase conversion."
+  },
+  {
+   "id": "t18-2",
+   "creator": "c2",
+   "title": "Reply to negative customer reviews",
+   "description": "A short video: reply to negative customer reviews."
+  },
+  {
+   "id": "t18-3",
+   "creator": "c3",
+   "title": "Customer reviews on product pages: layout",
+   "description": "A short video: customer reviews on product pages: layout."
+  },
+  {
+   "id": "t19-0",
+   "creator": "c0",
+   "title": "YouTube Shorts hooks that stop the scroll",
+   "description": "A short video: youtube shorts hooks that stop the scroll."
+  },
+  {
+   "id": "t19-1",
+   "creator": "c1",
+   "title": "Three hooks for YouTube Shorts",
+   "description": "A short video: three hooks for youtube shorts."
+  },
+  {
+   "id": "t19-2",
+   "creator": "c2",
+   "title": "Why your YouTube Shorts hook fails",
+   "description": "A short video: why your youtube shorts hook fails."
+  },
+  {
+   "id": "t19-3",
+   "creator": "c3",
+   "title": "Write a Shorts hook in five seconds",
+   "description": "A short video: write a shorts hook in five seconds."
+  },
+  {
+   "id": "t20-0",
+   "creator": "c0",
+   "title": "How the Instagram Reels algorithm ranks videos",
+   "description": "A short video: how the instagram reels algorithm ranks videos."
+  },
+  {
+   "id": "t20-1",
+   "creator": "c1",
+   "title": "Reels algorithm myths",
+   "description": "A short video: reels algorithm myths."
+  },
+  {
+   "id": "t20-2",
+   "creator": "c2",
+   "title": "Instagram Reels algorithm: watch time vs shares",
+   "description": "A short video: instagram reels algorithm: watch time vs shares."
+  },
+  {
+   "id": "t20-3",
+   "creator": "c3",
+   "title": "What changed in the Reels algorithm",
+   "description": "A short video: what changed in the reels algorithm."
+  },
+  {
+   "id": "t21-0",
+   "creator": "c0",
+   "title": "Build a LinkedIn personal brand in 90 days",
+   "description": "A short video: build a linkedin personal brand in 90 days."
+  },
+  {
+   "id": "t21-1",
+   "creator": "c1",
+   "title": "LinkedIn personal brand for founders",
+   "description": "A short video: linkedin personal brand for founders."
+  },
+  {
+   "id": "t21-2",
+   "creator": "c2",
+   "title": "Personal brand posts on LinkedIn that work",
+   "description": "A short video: personal brand posts on linkedin that work."
+  },
+  {
+   "id": "t21-3",
+   "creator": "c3",
+   "title": "LinkedIn personal brand mistakes",
+   "description": "A short video: linkedin personal brand mistakes."
+  },
+  {
+   "id": "t22-0",
+   "creator": "c0",
+   "title": "ChatGPT prompts for marketing copy",
+   "description": "A short video: chatgpt prompts for marketing copy."
+  },
+  {
+   "id": "t22-1",
+   "creator": "c1",
+   "title": "Marketing prompts for ChatGPT that save hours",
+   "description": "A short video: marketing prompts for chatgpt that save hours."
+  },
+  {
+   "id": "t22-2",
+   "creator": "c2",
+   "title": "ChatGPT prompts for ad headlines",
+   "description": "A short video: chatgpt prompts for ad headlines."
+  },
+  {
+   "id": "t22-3",
+   "creator": "c3",
+   "title": "Prompts I use in ChatGPT for marketing",
+   "description": "A short video: prompts i use in chatgpt for marketing."
+  },
+  {
+   "id": "t23-0",
+   "creator": "c0",
+   "title": "Inventory forecasting for small D2C brands",
+   "description": "A short video: inventory forecasting for small d2c brands."
+  },
+  {
+   "id": "t23-1",
+   "creator": "c1",
+   "title": "Stop stockouts with simple inventory forecasting",
+   "description": "A short video: stop stockouts with simple inventory forecasting."
+  },
+  {
+   "id": "t23-2",
+   "creator": "c2",
+   "title": "Inventory forecasting in a spreadsheet",
+   "description": "A short video: inventory forecasting in a spreadsheet."
+  },
+  {
+   "id": "t23-3",
+   "creator": "c3",
+   "title": "Inventory forecasting before a sale",
+   "description": "A short video: inventory forecasting before a sale."
+  },
+  {
+   "id": "t24-0",
+   "creator": "c0",
+   "title": "Cut RTO on cash on delivery orders",
+   "description": "A short video: cut rto on cash on delivery orders."
+  },
+  {
+   "id": "t24-1",
+   "creator": "c1",
+   "title": "RTO reduction with order confirmation calls",
+   "description": "A short video: rto reduction with order confirmation calls."
+  },
+  {
+   "id": "t24-2",
+   "creator": "c2",
+   "title": "Why RTO is high for COD orders",
+   "description": "A short video: why rto is high for cod orders."
+  },
+  {
+   "id": "t24-3",
+   "creator": "c3",
+   "title": "RTO and returns: the real cost",
+   "description": "A short video: rto and returns: the real cost."
+  }
+ ],
+ "queries": [
+  {
+   "query": "whatsapp abandoned cart",
+   "relevant": [
+    "t00-0",
+    "t00-1",
+    "t00-2",
+    "t00-3"
+   ]
+  },
+  {
+   "query": "bring back shoppers who left checkout on whatsapp",
+   "relevant": [
+    "t00-0",
+    "t00-1",
+    "t00-2",
+    "t00-3"
+   ]
+  },
+  {
+   "query": "meta creative fatigue",
+   "relevant": [
+    "t01-0",
+    "t01-1",
+    "t01-2",
+    "t01-3"
+   ]
+  },
+  {
+   "query": "when do facebook ad creatives stop working meta",
+   "relevant": [
+    "t01-0",
+    "t01-1",
+    "t01-2",
+    "t01-3"
+   ]
+  },
+  {
+   "query": "reduce cac",
+   "relevant": [
+    "t02-0",
+    "t02-1",
+    "t02-2",
+    "t02-3"
+   ]
+  },
+  {
+   "query": "lower customer acquisition cost",
+   "relevant": [
+    "t02-0",
+    "t02-1",
+    "t02-2",
+    "t02-3"
+   ]
+  },
+  {
+   "query": "n8n workflow",
+   "relevant": [
+    "t03-0",
+    "t03-1",
+    "t03-2",
+    "t03-3"
+   ]
+  },
+  {
+   "query": "automation tool to self host like zapier n8n",
+   "relevant": [
+    "t03-0",
+    "t03-1",
+    "t03-2",
+    "t03-3"
+   ]
+  },
+  {
+   "query": "ai support agent",
+   "relevant": [
+    "t04-0",
+    "t04-1",
+    "t04-2",
+    "t04-3"
+   ]
+  },
+  {
+   "query": "agents that answer customer tickets",
+   "relevant": [
+    "t04-0",
+    "t04-1",
+    "t04-2",
+    "t04-3"
+   ]
+  },
+  {
+   "query": "cohort retention",
+   "relevant": [
+    "t05-0",
+    "t05-1",
+    "t05-2",
+    "t05-3"
+   ]
+  },
+  {
+   "query": "how many customers come back cohort",
+   "relevant": [
+    "t05-0",
+    "t05-1",
+    "t05-2",
+    "t05-3"
+   ]
+  },
+  {
+   "query": "weekly marketing report",
+   "relevant": [
+    "t06-0",
+    "t06-1",
+    "t06-2",
+    "t06-3"
+   ]
+  },
+  {
+   "query": "automatic report every week marketing",
+   "relevant": [
+    "t06-0",
+    "t06-1",
+    "t06-2",
+    "t06-3"
+   ]
+  },
+  {
+   "query": "google ads search terms",
+   "relevant": [
+    "t07-0",
+    "t07-1",
+    "t07-2",
+    "t07-3"
+   ]
+  },
+  {
+   "query": "negative keywords google",
+   "relevant": [
+    "t07-0",
+    "t07-1",
+    "t07-2",
+    "t07-3"
+   ]
+  },
+  {
+   "query": "ugc creators",
+   "relevant": [
+    "t08-0",
+    "t08-1",
+    "t08-2",
+    "t08-3"
+   ]
+  },
+  {
+   "query": "user generated content creator brief",
+   "relevant": [
+    "t08-0",
+    "t08-1",
+    "t08-2",
+    "t08-3"
+   ]
+  },
+  {
+   "query": "welcome series email",
+   "relevant": [
+    "t09-0",
+    "t09-1",
+    "t09-2",
+    "t09-3"
+   ]
+  },
+  {
+   "query": "first emails new subscribers welcome",
+   "relevant": [
+    "t09-0",
+    "t09-1",
+    "t09-2",
+    "t09-3"
+   ]
+  },
+  {
+   "query": "influencer outreach",
+   "relevant": [
+    "t10-0",
+    "t10-1",
+    "t10-2",
+    "t10-3"
+   ]
+  },
+  {
+   "query": "contacting influencers",
+   "relevant": [
+    "t10-0",
+    "t10-1",
+    "t10-2",
+    "t10-3"
+   ]
+  },
+  {
+   "query": "pricing experiment",
+   "relevant": [
+    "t11-0",
+    "t11-1",
+    "t11-2",
+    "t11-3"
+   ]
+  },
+  {
+   "query": "test prices safely",
+   "relevant": [
+    "t11-0",
+    "t11-1",
+    "t11-2",
+    "t11-3"
+   ]
+  },
+  {
+   "query": "first party data",
+   "relevant": [
+    "t12-0",
+    "t12-1",
+    "t12-2",
+    "t12-3"
+   ]
+  },
+  {
+   "query": "cookies going away data strategy",
+   "relevant": [
+    "t12-0",
+    "t12-1",
+    "t12-2",
+    "t12-3"
+   ]
+  },
+  {
+   "query": "marketing attribution",
+   "relevant": [
+    "t13-0",
+    "t13-1",
+    "t13-2",
+    "t13-3"
+   ]
+  },
+  {
+   "query": "which channel gets credit for the sale attribution",
+   "relevant": [
+    "t13-0",
+    "t13-1",
+    "t13-2",
+    "t13-3"
+   ]
+  },
+  {
+   "query": "content calendar",
+   "relevant": [
+    "t14-0",
+    "t14-1",
+    "t14-2",
+    "t14-3"
+   ]
+  },
+  {
+   "query": "plan posts for the month calendar",
+   "relevant": [
+    "t14-0",
+    "t14-1",
+    "t14-2",
+    "t14-3"
+   ]
+  },
+  {
+   "query": "repurpose webinar",
+   "relevant": [
+    "t15-0",
+    "t15-1",
+    "t15-2",
+    "t15-3"
+   ]
+  },
+  {
+   "query": "webinar into clips",
+   "relevant": [
+    "t15-0",
+    "t15-1",
+    "t15-2",
+    "t15-3"
+   ]
+  },
+  {
+   "query": "landing page speed",
+   "relevant": [
+    "t16-0",
+    "t16-1",
+    "t16-2",
+    "t16-3"
+   ]
+  },
+  {
+   "query": "page loads slow conversions",
+   "relevant": [
+    "t16-0",
+    "t16-1",
+    "t16-2",
+    "t16-3"
+   ]
+  },
+  {
+   "query": "shopify apps",
+   "relevant": [
+    "t17-0",
+    "t17-1",
+    "t17-2",
+    "t17-3"
+   ]
+  },
+  {
+   "query": "which apps for a new shopify store",
+   "relevant": [
+    "t17-0",
+    "t17-1",
+    "t17-2",
+    "t17-3"
+   ]
+  },
+  {
+   "query": "customer reviews",
+   "relevant": [
+    "t18-0",
+    "t18-1",
+    "t18-2",
+    "t18-3"
+   ]
+  },
+  {
+   "query": "ask buyers for reviews",
+   "relevant": [
+    "t18-0",
+    "t18-1",
+    "t18-2",
+    "t18-3"
+   ]
+  },
+  {
+   "query": "shorts hooks",
+   "relevant": [
+    "t19-0",
+    "t19-1",
+    "t19-2",
+    "t19-3"
+   ]
+  },
+  {
+   "query": "first seconds of a youtube short hook",
+   "relevant": [
+    "t19-0",
+    "t19-1",
+    "t19-2",
+    "t19-3"
+   ]
+  },
+  {
+   "query": "reels algorithm",
+   "relevant": [
+    "t20-0",
+    "t20-1",
+    "t20-2",
+    "t20-3"
+   ]
+  },
+  {
+   "query": "how instagram picks which reels to show",
+   "relevant": [
+    "t20-0",
+    "t20-1",
+    "t20-2",
+    "t20-3"
+   ]
+  },
+  {
+   "query": "linkedin personal brand",
+   "relevant": [
+    "t21-0",
+    "t21-1",
+    "t21-2",
+    "t21-3"
+   ]
+  },
+  {
+   "query": "founder posting on linkedin",
+   "relevant": [
+    "t21-0",
+    "t21-1",
+    "t21-2",
+    "t21-3"
+   ]
+  },
+  {
+   "query": "chatgpt marketing prompts",
+   "relevant": [
+    "t22-0",
+    "t22-1",
+    "t22-2",
+    "t22-3"
+   ]
+  },
+  {
+   "query": "prompts to write ad copy chatgpt",
+   "relevant": [
+    "t22-0",
+    "t22-1",
+    "t22-2",
+    "t22-3"
+   ]
+  },
+  {
+   "query": "inventory forecasting",
+   "relevant": [
+    "t23-0",
+    "t23-1",
+    "t23-2",
+    "t23-3"
+   ]
+  },
+  {
+   "query": "avoid running out of stock forecasting",
+   "relevant": [
+    "t23-0",
+    "t23-1",
+    "t23-2",
+    "t23-3"
+   ]
+  },
+  {
+   "query": "reduce rto",
+   "relevant": [
+    "t24-0",
+    "t24-1",
+    "t24-2",
+    "t24-3"
+   ]
+  },
+  {
+   "query": "cod orders returned to origin rto",
+   "relevant": [
+    "t24-0",
+    "t24-1",
+    "t24-2",
+    "t24-3"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+# ingest-worker extras on top of packages/worker-sdk/requirements.lock.
+# Scrapling is used as a parser only (scrapling.parser.Selector); no browser
+# fetchers or their extras are installed. Licences: scrapling BSD-3-Clause,
+# lxml BSD, cssselect BSD, w3lib BSD, frostwork Apache-2.0 (w3lib dependency),
+# orjson Apache-2.0/MIT, tld MPL-1.1/GPL-2.0/LGPL-2.1.
+scrapling==0.5.3
+cssselect==1.6.0
+frostwork==0.2.2
+lxml==6.2.1
+orjson==3.13.0
+tld==0.13.2
+w3lib==2.6.0

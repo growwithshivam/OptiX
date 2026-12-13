@@ -1,0 +1,217 @@
+# AI Content OS — local stack (Weeks 1–2). Create .env first: ./scripts/dev-env.sh
+# Dev ports bind to 127.0.0.1 only. In production expose only the web/API proxy.
+
+name: contentos
+
+x-worker-env: &worker-env
+  CORE_API_URL: http://core-api:8080
+  INTERNAL_WORKER_TOKEN: ${INTERNAL_WORKER_TOKEN:?set INTERNAL_WORKER_TOKEN in .env}
+  MOCK_PROVIDERS: ${MOCK_PROVIDERS:-true}
+  MOCK_STAGE_DELAY_SECONDS: ${MOCK_STAGE_DELAY_SECONDS:-2}
+  POLL_INTERVAL_SECONDS: ${POLL_INTERVAL_SECONDS:-0.5}
+
+x-worker-health: &worker-health
+  test: ["CMD", "python", "-c", "import urllib.request,sys; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+  interval: 5s
+  timeout: 4s
+  retries: 10
+  start_period: 5s
+
+services:
+  postgres:
+    restart: unless-stopped
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: contentos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: contentos
+    volumes: [pgdata:/var/lib/postgresql/data]
+    ports: ["127.0.0.1:55432:5432"]
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U contentos -d contentos"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # S3-compatible object storage. Spec says MinIO; MinIO images were not pullable
+  # here (Docker Hub/quay access denied), so SeaweedFS's S3 gateway is used locally.
+  # Not exercised until Week 4 (assets/storage).
+  s3:
+    restart: unless-stopped
+    image: chrislusf/seaweedfs:4.55 # the version the native stack runs; the tag was not pulled here
+    command: server -dir=/data -s3 -s3.port=8333 -master.volumeSizeLimitMB=256 -ip.bind=0.0.0.0
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:?set S3_ACCESS_KEY in .env}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:?set S3_SECRET_KEY in .env}
+    volumes: [s3data:/data]
+    ports: ["127.0.0.1:8333:8333"]
+    networks: [internal]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9333/cluster/status"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+
+  core-api:
+    restart: unless-stopped
+    mem_limit: 1g
+    build: { context: ., dockerfile: infrastructure/docker/core-api.Dockerfile }
+    environment:
+      DATABASE_URL: postgres://contentos:${POSTGRES_PASSWORD}@postgres:5432/contentos
+      # Neon (ADR 0018): only for checking sign-in sessions.
+      AUTH_DATABASE_URL: ${AUTH_DATABASE_URL:-}
+      GEMINI_TTS_PAISE_PER_MINUTE: ${GEMINI_TTS_PAISE_PER_MINUTE:-}
+      # The owner's own workspace: it may use the whole server budget, every other one a quarter.
+      EDITOR_WORKSPACE_ID: ${EDITOR_WORKSPACE_ID:-}
+      TRUSTED_ORIGINS: ${TRUSTED_ORIGINS:-http://localhost:8088,http://127.0.0.1:8088}
+      INTERNAL_WORKER_TOKEN: ${INTERNAL_WORKER_TOKEN}
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET in .env}
+      # Creator phone numbers and emails. Empty: the directory works, but refuses contact details.
+      APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:-}
+      # Payments (ADR 0025), test keys only. Empty: not connected, the rest works.
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+      RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:-}
+      CASHFREE_APP_ID: ${CASHFREE_APP_ID:-}
+      CASHFREE_SECRET_KEY: ${CASHFREE_SECRET_KEY:-}
+      STUDIO_S3_ENDPOINT: ${STUDIO_S3_ENDPOINT:-}
+      STUDIO_S3_BUCKET: ${STUDIO_S3_BUCKET:-uploads}
+      STUDIO_S3_ACCESS_KEY: ${STUDIO_S3_ACCESS_KEY:-}
+      STUDIO_S3_SECRET_KEY: ${STUDIO_S3_SECRET_KEY:-}
+      STUDIO_S3_REGION: ${STUDIO_S3_REGION:-}
+      MONTHLY_BUDGET_INR: ${MONTHLY_BUDGET_INR:-5000}
+      SERVER_MONTHLY_BUDGET_INR: ${SERVER_MONTHLY_BUDGET_INR:-}
+      YT_DAILY_UNITS: ${YT_DAILY_UNITS:-8000}
+      VIDIQ_DAILY_CREDITS: ${VIDIQ_DAILY_CREDITS:-60}
+      RADAR_INTERVAL_SECONDS: ${RADAR_INTERVAL_SECONDS:-300}
+      MOCK_PROVIDERS: ${MOCK_PROVIDERS:-true}
+      LEASE_SECONDS: ${LEASE_SECONDS:-10}
+      DEV_API_TOKEN: ${DEV_API_TOKEN:-}
+      # Needed for /metrics and the global emergency stop. Empty: both are off.
+      OPS_TOKEN: ${OPS_TOKEN:-}
+      MAX_QUEUE_DEPTH: ${MAX_QUEUE_DEPTH:-1000}
+      # Only so Integrations can show it as connected; the workers make the calls.
+      VIDIQ_API_KEY: ${VIDIQ_API_KEY:-}
+      # Previews: core-api signs short-lived GET URLs against the browser-reachable endpoint.
+      S3_PUBLIC_ENDPOINT: ${S3_PUBLIC_ENDPOINT:-http://127.0.0.1:8333}
+      S3_BUCKET: ${S3_BUCKET:-contentos-dev}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY}
+      S3_SECRET_KEY: ${S3_SECRET_KEY}
+      PREVIEW_URL_TTL_SECONDS: ${PREVIEW_URL_TTL_SECONDS:-300}
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:8088}
+      RUST_LOG: ${RUST_LOG:-info,tower_http=warn}
+    ports: ["127.0.0.1:8080:8080"]
+    networks: [internal]
+    depends_on:
+      postgres: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/ready"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 3s
+
+  ai-worker:
+    restart: unless-stopped
+    mem_limit: 1g
+    build:
+      context: .
+      dockerfile: infrastructure/docker/worker.Dockerfile
+      args: { SERVICE: ai-worker, MODULE: ai_worker }
+    environment:
+      <<: *worker-env
+      # Provider keys live in workers only (unused while MOCK_PROVIDERS=true).
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      HF_TOKEN: ${HF_TOKEN:-}
+      VIDIQ_API_KEY: ${VIDIQ_API_KEY:-}
+      VIDIQ_INR_PER_CREDIT: ${VIDIQ_INR_PER_CREDIT:-0}
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+      VIDEO_PROVIDER_API_KEY: ${VIDEO_PROVIDER_API_KEY:-}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+      CASHFREE_APP_ID: ${CASHFREE_APP_ID:-}
+      CASHFREE_SECRET_KEY: ${CASHFREE_SECRET_KEY:-}
+    networks: [internal]
+    depends_on:
+      core-api: { condition: service_healthy }
+    healthcheck: *worker-health
+
+  media-worker:
+    restart: unless-stopped
+    mem_limit: 3g
+    build:
+      context: .
+      dockerfile: infrastructure/docker/worker.Dockerfile
+      args: { SERVICE: media-worker, MODULE: media_worker, APT_PACKAGES: "ffmpeg espeak-ng fonts-dejavu-core" }
+    environment:
+      <<: *worker-env
+      S3_ENDPOINT: ${S3_ENDPOINT:-http://s3:8333}
+      S3_BUCKET: ${S3_BUCKET:-contentos-dev}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY}
+      S3_SECRET_KEY: ${S3_SECRET_KEY}
+      # Creator Studios (ADR 0019): its bucket, the caption fonts the preview uses too, and the speech model,
+      # which is downloaded on first use.
+      STUDIO_S3_ENDPOINT: ${STUDIO_S3_ENDPOINT:-}
+      STUDIO_S3_BUCKET: ${STUDIO_S3_BUCKET:-uploads}
+      STUDIO_S3_ACCESS_KEY: ${STUDIO_S3_ACCESS_KEY:-}
+      STUDIO_S3_SECRET_KEY: ${STUDIO_S3_SECRET_KEY:-}
+      STUDIO_S3_REGION: ${STUDIO_S3_REGION:-}
+      STUDIO_WHISPER_MODEL: ${STUDIO_WHISPER_MODEL:-small}
+      STUDIO_FONTS_DIR: /app/studio-fonts
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      HF_HOME: /tmp/models
+    volumes: ["./frontend/public/studio-fonts:/app/studio-fonts:ro"]
+    networks: [internal]
+    depends_on:
+      core-api: { condition: service_healthy }
+    healthcheck: *worker-health
+
+  ingest-worker:
+    restart: unless-stopped
+    mem_limit: 512m
+    build:
+      context: .
+      dockerfile: infrastructure/docker/worker.Dockerfile
+      args: { SERVICE: ingest-worker, MODULE: ingest_worker }
+    environment:
+      <<: *worker-env
+      INGEST_INTERVAL_SECONDS: ${INGEST_INTERVAL_SECONDS:-30}
+      # Live connectors are opt-in by name and need their keys (ADR 0014). Empty = mock only.
+      INGEST_LIVE_CONNECTORS: ${INGEST_LIVE_CONNECTORS:-}
+      YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
+      WEB_MIN_INTERVAL_SECONDS: ${WEB_MIN_INTERVAL_SECONDS:-5}
+      VIDIQ_API_KEY: ${VIDIQ_API_KEY:-}
+      VIDIQ_MCP_URL: ${VIDIQ_MCP_URL:-https://mcp.vidiq.com/mcp}
+      VIDIQ_INR_PER_CREDIT: ${VIDIQ_INR_PER_CREDIT:-0}
+    networks: [internal]
+    depends_on:
+      core-api: { condition: service_healthy }
+    healthcheck: *worker-health
+
+  web:
+    restart: unless-stopped
+    build: { context: ., dockerfile: infrastructure/docker/web.Dockerfile }
+    environment:
+      # Unset: the API answers 404 and the sign-in page says sign-in is not available.
+      NEON_AUTH_BASE_URL: ${NEON_AUTH_BASE_URL:-http://core-api:8080/api/auth}
+      MEDIA_ORIGINS: ${S3_PUBLIC_ENDPOINT:-http://127.0.0.1:8333} ${STUDIO_S3_ENDPOINT:-}
+    ports: ["127.0.0.1:8088:80"]
+    networks: [internal]
+    depends_on:
+      core-api: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+networks:
+  internal: {}
+
+volumes:
+  pgdata: {}
+  s3data: {}

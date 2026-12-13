@@ -1,0 +1,4 @@
+# Byte-exact files: sqlx checks migration checksums, and prompt hashes go into provenance.
+# Keep LF on every OS, or a Windows checkout breaks applied-migration checks.
+backend/database/migrations/*.sql text eol=lf
+backend/prompts/**/*.prompt text eol=lf

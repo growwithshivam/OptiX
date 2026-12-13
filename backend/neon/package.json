@@ -1,0 +1,14 @@
+{
+  "name": "optix",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1189.0",
+    "@neon/config": "^1.14.20",
+    "@neon/env": "^2.1.23",
+    "@neon/functions": "^0.11.0"
+  }
+}

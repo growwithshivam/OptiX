@@ -1,0 +1,4 @@
+# media-worker extras on top of packages/worker-sdk/requirements.lock
+boto3>=1.34,<2
+Pillow>=13,<14
+faster-whisper>=1.2,<2

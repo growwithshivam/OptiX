@@ -1,0 +1,17 @@
+# Python tool config (lint + tests). Packages declare their own deps.
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+# Copied from another project, kept as published.
+extend-exclude = ["packages/worker-sdk/contentos_worker/vendor"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ASYNC"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["contentos_worker", "ai_worker", "media_worker", "ingest_worker"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-p no:cacheprovider"

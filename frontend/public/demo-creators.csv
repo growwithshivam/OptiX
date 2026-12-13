@@ -1,0 +1,61 @@
+creator_name,instagram,followers,youtube,subscribers,city,state,language,category,mobile,email,rate
+DEMO Priya 01,demo_comedy_01,1572,,,Pune,Maharashtra,"Marathi, English",Comedy,9000000001,demo01@example.com,4600-9200
+DEMO Zoya 02,demo_tech_02,1644,,,Mumbai,Maharashtra,"Marathi, English",Tech,9000000002,demo02@example.com,4200-8400
+DEMO Vikram 03,demo_food_03,9274,demo_vikram_03,5078,Pune,Maharashtra,"Marathi, English",Food,9000000003,demo03@example.com,1000-2000
+DEMO Kavya 04,demo_finance_04,1652,,,Mumbai,Maharashtra,"Marathi, English",Finance,9000000004,demo04@example.com,3200-6400
+DEMO Arjun 05,demo_food_05,18667,,,Pune,Maharashtra,"Marathi, English",Food,9000000005,demo05@example.com,4100-8200
+DEMO Aditi 06,demo_food_06,65604,demo_aditi_06,19479,Pune,Maharashtra,"Marathi, English",Food,9000000006,demo06@example.com,4000-8000
+DEMO Rohan 07,demo_finance_07,17451,,,Pune,Maharashtra,"Marathi, English",Finance,9000000007,demo07@example.com,1200-2400
+DEMO Zoya 08,demo_fitness_08,18331,,,Surat,Gujarat,"Gujarati, English",Fitness,9000000008,demo08@example.com,1100-2200
+DEMO Kabir 09,demo_beauty_09,33436,demo_kabir_09,37486,Bengaluru,Karnataka,"Kannada, English",Beauty,9000000009,demo09@example.com,4000-8000
+DEMO Aditi 10,demo_travel_10,28893,,,Kolkata,West Bengal,"Bengali, English",Travel,9000000010,demo10@example.com,3600-7200
+DEMO Rohan 11,demo_tech_11,18669,,,Surat,Gujarat,"Gujarati, English",Tech,9000000011,demo11@example.com,3400-6800
+DEMO Saanvi 12,demo_fashion_12,48838,demo_saanvi_12,16497,Bengaluru,Karnataka,"Kannada, English",Fashion,9000000012,demo12@example.com,2000-4000
+DEMO Anaya 13,demo_fashion_13,12309,,,Kolkata,West Bengal,"Bengali, English",Fashion,9000000013,demo13@example.com,3800-7600
+DEMO Priya 14,demo_parenting_14,20793,,,Jaipur,Rajasthan,"Hindi, English",Parenting,9000000014,demo14@example.com,2300-4600
+DEMO Anaya 15,demo_finance_15,2691,demo_anaya_15,22916,Mumbai,Maharashtra,"Marathi, English",Finance,9000000015,demo15@example.com,3100-6200
+DEMO Diya 16,demo_comedy_16,105691,,,Chennai,Tamil Nadu,"Tamil, English",Comedy,9000000016,demo16@example.com,700-1400
+DEMO Anaya 17,demo_finance_17,47663,,,Surat,Gujarat,"Gujarati, English",Finance,9000000017,demo17@example.com,4100-8200
+DEMO Priya 18,demo_tech_18,12397,demo_priya_18,30397,Bengaluru,Karnataka,"Kannada, English",Tech,9000000018,demo18@example.com,4300-8600
+DEMO Anaya 19,demo_beauty_19,11173,,,Surat,Gujarat,"Gujarati, English",Beauty,9000000019,demo19@example.com,2200-4400
+DEMO Anaya 20,demo_fashion_20,18025,,,Mumbai,Maharashtra,"Marathi, English",Fashion,9000000020,demo20@example.com,4600-9200
+DEMO Saanvi 21,demo_comedy_21,6223,demo_saanvi_21,30757,Bengaluru,Karnataka,"Kannada, English",Comedy,9000000021,demo21@example.com,4700-9400
+DEMO Rahul 22,demo_beauty_22,1651,,,Pune,Maharashtra,"Marathi, English",Beauty,9000000022,demo22@example.com,3600-7200
+DEMO Neha 23,demo_travel_23,7619,,,Pune,Maharashtra,"Marathi, English",Travel,9000000023,demo23@example.com,3000-6000
+DEMO Tara 24,demo_fitness_24,8003,demo_tara_24,18708,Mumbai,Maharashtra,"Marathi, English",Fitness,9000000024,demo24@example.com,3300-6600
+DEMO Diya 25,demo_comedy_25,4537,,,Surat,Gujarat,"Gujarati, English",Comedy,9000000025,demo25@example.com,4000-8000
+DEMO Rohan 26,demo_comedy_26,2522,,,Bengaluru,Karnataka,"Kannada, English",Comedy,9000000026,demo26@example.com,1900-3800
+DEMO Ishaan 27,demo_travel_27,3686,demo_ishaan_27,32282,Pune,Maharashtra,"Marathi, English",Travel,9000000027,demo27@example.com,4700-9400
+DEMO Ishaan 28,demo_fashion_28,2462,,,Bengaluru,Karnataka,"Kannada, English",Fashion,9000000028,demo28@example.com,500-1000
+DEMO Zoya 29,demo_tech_29,30268,,,Bengaluru,Karnataka,"Kannada, English",Tech,9000000029,demo29@example.com,1300-2600
+DEMO Vikram 30,demo_food_30,79262,demo_vikram_30,37152,Kolkata,West Bengal,"Bengali, English",Food,9000000030,demo30@example.com,3400-6800
+DEMO Riya 31,demo_comedy_31,2028,,,Chennai,Tamil Nadu,"Tamil, English",Comedy,9000000031,demo31@example.com,3000-6000
+DEMO Riya 32,demo_travel_32,117310,,,Mumbai,Maharashtra,"Marathi, English",Travel,9000000032,demo32@example.com,900-1800
+DEMO Saanvi 33,demo_beauty_33,20019,demo_saanvi_33,7209,Pune,Maharashtra,"Marathi, English",Beauty,9000000033,demo33@example.com,2600-5200
+DEMO Aarav 34,demo_fitness_34,2008,,,Kolkata,West Bengal,"Bengali, English",Fitness,9000000034,demo34@example.com,3900-7800
+DEMO Rahul 35,demo_food_35,70577,,,Kolkata,West Bengal,"Bengali, English",Food,9000000035,demo35@example.com,900-1800
+DEMO Riya 36,demo_fashion_36,20163,demo_riya_36,31573,Pune,Maharashtra,"Marathi, English",Fashion,9000000036,demo36@example.com,2700-5400
+DEMO Arjun 37,demo_parenting_37,11502,,,Mumbai,Maharashtra,"Marathi, English",Parenting,9000000037,demo37@example.com,3400-6800
+DEMO Neha 38,demo_fitness_38,39750,,,Mumbai,Maharashtra,"Marathi, English",Fitness,9000000038,demo38@example.com,1100-2200
+DEMO Meera 39,demo_fitness_39,1400,demo_meera_39,35119,Chennai,Tamil Nadu,"Tamil, English",Fitness,9000000039,demo39@example.com,3800-7600
+DEMO Rahul 40,demo_finance_40,41331,,,Pune,Maharashtra,"Marathi, English",Finance,9000000040,demo40@example.com,600-1200
+DEMO Neha 41,demo_beauty_41,61786,,,Jaipur,Rajasthan,"Hindi, English",Beauty,9000000041,demo41@example.com,4900-9800
+DEMO Vikram 42,demo_fitness_42,44042,demo_vikram_42,35403,Bengaluru,Karnataka,"Kannada, English",Fitness,9000000042,demo42@example.com,2700-5400
+DEMO Zoya 43,demo_finance_43,23598,,,Surat,Gujarat,"Gujarati, English",Finance,9000000043,demo43@example.com,2600-5200
+DEMO Kabir 44,demo_travel_44,7968,,,Surat,Gujarat,"Gujarati, English",Travel,9000000044,demo44@example.com,5700-11400
+DEMO Kavya 45,demo_finance_45,6473,demo_kavya_45,2399,Pune,Maharashtra,"Marathi, English",Finance,9000000045,demo45@example.com,3600-7200
+DEMO Aarav 46,demo_fashion_46,4152,,,Surat,Gujarat,"Gujarati, English",Fashion,9000000046,demo46@example.com,3500-7000
+DEMO Rahul 47,demo_tech_47,1824,,,Chennai,Tamil Nadu,"Tamil, English",Tech,9000000047,demo47@example.com,2800-5600
+DEMO Arjun 48,demo_parenting_48,5963,demo_arjun_48,32131,Pune,Maharashtra,"Marathi, English",Parenting,9000000048,demo48@example.com,1700-3400
+DEMO Aarav 49,demo_tech_49,24336,,,Chennai,Tamil Nadu,"Tamil, English",Tech,9000000049,demo49@example.com,5600-11200
+DEMO Arjun 50,demo_travel_50,75513,,,Chennai,Tamil Nadu,"Tamil, English",Travel,9000000050,demo50@example.com,3500-7000
+DEMO Rohan 51,demo_tech_51,50309,demo_rohan_51,26441,Surat,Gujarat,"Gujarati, English",Tech,9000000051,demo51@example.com,1000-2000
+DEMO Saanvi 52,demo_beauty_52,2616,,,Chennai,Tamil Nadu,"Tamil, English",Beauty,9000000052,demo52@example.com,5100-10200
+DEMO Diya 53,demo_fitness_53,81227,,,Mumbai,Maharashtra,"Marathi, English",Fitness,9000000053,demo53@example.com,4200-8400
+DEMO Diya 54,demo_parenting_54,94391,demo_diya_54,10717,Kolkata,West Bengal,"Bengali, English",Parenting,9000000054,demo54@example.com,4700-9400
+DEMO Zoya 55,demo_fitness_55,1344,,,Kolkata,West Bengal,"Bengali, English",Fitness,9000000055,demo55@example.com,600-1200
+DEMO Arjun 56,demo_fitness_56,118331,,,Kolkata,West Bengal,"Bengali, English",Fitness,9000000056,demo56@example.com,3200-6400
+DEMO Kabir 57,demo_travel_57,4014,demo_kabir_57,19699,Surat,Gujarat,"Gujarati, English",Travel,9000000057,demo57@example.com,600-1200
+DEMO Vikram 58,demo_tech_58,15442,,,Pune,Maharashtra,"Marathi, English",Tech,9000000058,demo58@example.com,2100-4200
+DEMO Diya 59,demo_tech_59,26604,,,Mumbai,Maharashtra,"Marathi, English",Tech,9000000059,demo59@example.com,3400-6800
+DEMO Vikram 60,demo_finance_60,14576,demo_vikram_60,34808,Chennai,Tamil Nadu,"Tamil, English",Finance,9000000060,demo60@example.com,1300-2600

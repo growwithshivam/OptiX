@@ -1,0 +1,21 @@
+**/target
+**/node_modules
+**/dist
+**/.venv
+**/__pycache__
+.git
+**/.env
+**/.env.*
+**/*.env
+.native
+backups
+data/imports
+assets
+Editor
+editor
+Opti Brain
+*.md
+!README.md
+skills
+
+audits/

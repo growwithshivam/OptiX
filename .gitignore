@@ -1,0 +1,54 @@
+target/
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.env
+!.env.example
+.pytest_cache/
+.ruff_cache/
+*.tsbuildinfo
+
+# Personal contact details: never commit (see CLAUDE.md)
+skills/Shivam Personal Brand/Shivam Resume.md
+
+# Native (no-Docker) dev runtime: downloaded tools, data, logs
+.native/
+build/
+*.egg-info/
+
+# Agent scratch
+.superpowers/
+.claude/scheduled_tasks.lock
+
+# Real creator lists (personal data): never commit
+data/imports/
+
+# Database backups (scripts/backup.ps1)
+backups/
+
+# Creator Editor and Opti Brain (ADR 0012). Client footage, reference videos,
+# renders and fonts (licences unknown) never go into git; the Brain holds private notes.
+# Both spellings: the folder on disk is "editor", and git on this PC compares case.
+Editor/creators/
+Editor/ref videos/
+Editor/outputs/
+Editor/fonts/
+Editor/__pycache__/
+editor/creators/
+editor/ref videos/
+editor/outputs/
+editor/fonts/
+editor/__pycache__/
+Opti Brain/
+
+# Local font, logo and music library (554 fonts, most not licensed for redistribution).
+# The app uses its own copies in frontend/src/fonts and frontend/public/studio-fonts.
+assets/
+.neon
+
+# Security audit reports: they list weaknesses, so they stay on this PC.
+/audits/
