@@ -98,6 +98,24 @@ describe("Trend Radar", () => {
     expect(JSON.parse(String(post.init!.body))).toEqual({ topic_id: OPP, platform: "youtube" });
   }, 15000);
 
+  it("says 'not enough data' once, and copes with one view, no title and no readings", async () => {
+    const url = `https://www.example.com/blog/${"how-we-automated-a-shop-".repeat(4)}?utm_source=x`;
+    const row = { id: "ci:a", content_item_id: "a", title: null, url, platform: "web", creator: null, published_at: null, views: 1, ratio: null, outlier: false, synthetic: false, excerpt: "", rank: 0 };
+    mockFetch((u) => {
+      if (u.endsWith(`/api/v1/radar/${OPP}`)) return json({ opportunity: { ...opp, lifecycle: null, confidence_label: null }, history: [], briefs: [] });
+      if (u.endsWith("/discovery/search")) return json({ items: [row] });
+      if (u.includes("/api/v1/outliers")) return json({ items: [{ ...row, engagement_rate: null, score: { latest_views: null, ratio: 2, matched_age_h: null }, series: [] }] });
+    });
+    const first = renderAt(`/radar/${OPP}`);
+    expect(await screen.findByText(/^1 view ·/)).toBeInTheDocument();
+    expect(screen.getAllByText("Not enough data")).toHaveLength(1);
+    const link = screen.getByRole("link", { name: /^example\.com\/blog.*…$/ });
+    expect(link).toHaveAttribute("href", url);
+    first.unmount();
+    renderAt("/radar/outliers");
+    expect(await screen.findByText("No readings yet")).toBeInTheDocument();
+  });
+
   it("explains an empty outlier list", async () => {
     mockFetch((url) => (url.includes("/api/v1/outliers") ? json({ items: [] }) : undefined));
     renderAt("/radar/outliers");

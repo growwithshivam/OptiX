@@ -47,7 +47,7 @@ export function Kpi({
       </span>
       <span className="min-w-0">
         <span className="stat-value block">
-          {value ?? "—"}
+          {typeof value === "number" ? value.toLocaleString("en-IN") : (value ?? "—")}
           {of && <span className="ml-1 text-base font-medium text-muted">/ {of}</span>}
         </span>
         <span className="mt-1 block text-[15px] text-muted">{label}</span>
@@ -60,7 +60,7 @@ export function Kpi({
   return (
     <li aria-label={label} className="min-w-0">
       {to ? (
-        <Link to={to} className={`${cls} transition-colors hover:border-action/40`}>
+        <Link to={to} className={`${cls} press [--press:0.985] hover:border-action/40`}>
           {body}
         </Link>
       ) : (

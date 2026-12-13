@@ -137,7 +137,7 @@ function Phone({ creator, project, files }: { creator: string; project: string; 
                   aria-label={`Load ${file}`}
                   disabled={load.isPending}
                   onClick={() => load.mutate()}
-                  className="grid h-12 w-12 place-items-center rounded-full bg-surface text-xl text-highlight shadow-md"
+                  className="press grid h-12 w-12 place-items-center rounded-full bg-surface text-xl text-highlight shadow-md"
                 >
                   <span aria-hidden="true">▶</span>
                 </button>
@@ -227,7 +227,7 @@ function Workspace({ creator, memory, p, isOwner }: { creator: string; memory: s
             aria-selected={tab === t}
             aria-controls={`${id}-panel-${t}`}
             onClick={() => setTab(t)}
-            className={`rounded-full border px-4 py-1.5 text-center leading-tight ${tab === t ? "border-action bg-action text-on-action" : "border-line bg-surface hover:bg-raise"}`}
+            className={`press rounded-full border px-4 py-1.5 text-center leading-tight ${tab === t ? "border-action bg-action text-on-action" : "border-line bg-surface hover:bg-raise"}`}
           >
             <span className="block text-sm font-semibold">
               <span className={tab === t ? undefined : "text-action"}>{i + 1}</span> {t}
@@ -272,7 +272,7 @@ function Workspace({ creator, memory, p, isOwner }: { creator: string; memory: s
                     type="button"
                     aria-pressed={style === value}
                     onClick={() => setStyle(value)}
-                    className={`rounded-lg border bg-well p-3 text-left ${style === value ? "border-highlight ring-1 ring-highlight" : "border-transparent hover:border-line"}`}
+                    className={`press rounded-lg border bg-well p-3 text-left ${style === value ? "border-highlight ring-1 ring-highlight" : "border-transparent hover:border-line"}`}
                   >
                     <span className="studio-label">Ready</span>
                     <span className="studio-serif mt-1 block text-xl">{name}</span>

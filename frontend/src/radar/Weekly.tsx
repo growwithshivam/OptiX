@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
 import { PLATFORM } from "../api/client";
-import { fmtRatio, fmtViews, radar, type WeeklyReport } from "../api/radar";
+import { fmtRatio, radar, viewCount, type WeeklyReport } from "../api/radar";
 import { Synthetic } from "../components/RadarBits";
 import { VideoTable } from "./VideoTable";
 
@@ -86,7 +86,7 @@ export function Weekly() {
               <ul className="text-sm">
                 {r.patterns[k].map((p) => (
                   <li key={p.value} className="flex justify-between gap-3 py-1">
-                    <span>{p.value}</span>
+                    <span className="min-w-0">{p.value}</span>
                     <span className="hint shrink-0">{p.videos} videos</span>
                   </li>
                 ))}
@@ -128,7 +128,7 @@ export function Weekly() {
         {!r.own_posts.length && <p className="hint">Nothing was published this week.</p>}
         <ul className="divide-y divide-line">
           {r.own_posts.map((p) => (
-            <li key={`${p.job_id}-${p.platform}`} className="flex flex-wrap items-start justify-between gap-3 py-2 text-sm">
+            <li key={`${p.job_id}-${p.platform}`} className="flex flex-wrap items-start justify-between gap-3 py-2 text-sm sm:flex-nowrap">
               <div className="min-w-0">
                 <Link to={`/jobs/${p.job_id}`} className="underline">
                   {p.topic}
@@ -136,11 +136,16 @@ export function Weekly() {
                 <Synthetic on={p.synthetic} />
                 <p className="hint">
                   {PLATFORM[p.platform] ?? p.platform}
-                  {(p.hook_template ?? p.hook) && ` · hook: ${p.hook_template ?? p.hook}`}
+                  {(p.hook_template ?? p.hook) && (
+                    <>
+                      {" "}
+                      · hook: <bdi>{p.hook_template ?? p.hook}</bdi>
+                    </>
+                  )}
                 </p>
               </div>
-              <p className="text-right tabular-nums">
-                {fmtViews(p.views)} views
+              <p className="tabular-nums sm:shrink-0 sm:text-right">
+                {viewCount(p.views)}
                 <span className="hint block">{p.vs_usual == null ? "not enough posts to compare" : `${fmtRatio(p.vs_usual)} after ${p.window?.slice(1)} ${p.window === "d1" ? "day" : "days"}`}</span>
               </p>
             </li>
@@ -152,7 +157,7 @@ export function Weekly() {
             <ul className="divide-y divide-line text-sm">
               {r.hook_templates.map((t) => (
                 <li key={t.hook_template} className="flex justify-between gap-3 py-2">
-                  <span>{t.hook_template}</span>
+                  <span className="min-w-0">{t.hook_template}</span>
                   <span className="hint shrink-0">
                     {fmtRatio(t.vs_usual)} · {t.posts} {t.posts === 1 ? "post" : "posts"}
                   </span>

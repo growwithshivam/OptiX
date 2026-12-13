@@ -45,6 +45,7 @@ export const PLATFORM: Record<string, string> = {
   linkedin: "LinkedIn",
   facebook: "Facebook",
   tiktok: "TikTok",
+  web: "Web",
 };
 
 export class ApiError extends Error {

@@ -77,7 +77,7 @@ function Member({ m, you, owner }: { m: TeamMember; you: boolean; owner: boolean
           <p className="font-semibold">
             {m.name} {you && <span className="ml-1 rounded-full bg-ok-bg px-2 py-0.5 text-xs font-semibold text-ok">You</span>}
           </p>
-          <p className="hint break-all">
+          <p className="hint wrap-anywhere">
             {m.email ?? "Uses an API token"} · joined {ist(m.created_at)}
           </p>
         </div>

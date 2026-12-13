@@ -9,7 +9,7 @@ export const DropdownMenuTrigger = Menu.Trigger;
 export function DropdownMenuContent({ className, ...props }: ComponentProps<typeof Menu.Content>) {
   return (
     <Menu.Portal>
-      <Menu.Content align="end" sideOffset={8} className={cn("panel menu-in z-50 w-72 space-y-1 p-2 shadow-lg", className)} {...props} />
+      <Menu.Content align="end" sideOffset={8} className={cn("panel pop z-50 w-72 space-y-1 p-2 shadow-lg", className)} {...props} />
     </Menu.Portal>
   );
 }

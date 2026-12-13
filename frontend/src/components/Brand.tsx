@@ -2,7 +2,7 @@ import { useId } from "react";
 import { NavLink } from "react-router-dom";
 
 /** The X mark from the favicon, drawn in the brand lime. */
-function Mark() {
+export function Mark() {
   const id = useId();
   return (
     <svg aria-hidden="true" viewBox="0 0 32 32" className="size-8 shrink-0 lg:size-9">

@@ -74,7 +74,7 @@ function TargetSheet({ k }: { k: Kpi }) {
       <SheetTrigger className="btn-secondary btn-icon btn-sm shrink-0" aria-label={`Set the target for ${k.label}`}>
         <Target aria-hidden="true" className="size-4" />
       </SheetTrigger>
-      <SheetContent title={`Target for ${k.label}`} className="inset-y-0 right-0 w-[min(92vw,26rem)] gap-5 overflow-y-auto border-l border-line bg-surface p-5">
+      <SheetContent side="right" title={`Target for ${k.label}`} className="inset-y-0 right-0 w-[min(92vw,26rem)] gap-5 overflow-y-auto border-l border-line bg-surface p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p aria-hidden="true" className="text-lg font-semibold">

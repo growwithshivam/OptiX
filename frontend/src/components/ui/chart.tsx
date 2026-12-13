@@ -3,6 +3,10 @@ import { smooth } from "./kpi";
 
 const short = (d: string) => new Date(`${d}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
 
+/** An axis number short enough for the margin: 13045 is "13K". */
+const tick = new Intl.NumberFormat("en-IN", { notation: "compact", maximumSignificantDigits: 3 });
+const margin = (top: number) => (top >= 1000 ? 40 : 28);
+
 /**
  * Daily counts as a smooth area with a light grid. With `rate` (0–100 per day, null on days
  * with nothing finished) a second line with dots is drawn against a percentage axis on the right.
@@ -22,9 +26,9 @@ export function TrendChart({
   rate?: (number | null)[];
 }) {
   const id = useId();
-  const [w, h, l, b] = [520, 180, 28, 22];
-  const r = rate ? 40 : 8;
   const top = Math.max(4, Math.ceil(Math.max(...values) / 4) * 4);
+  const [w, h, l, b] = [520, 180, margin(top), 22];
+  const r = rate ? 40 : 8;
   const x = (i: number) => l + (i / Math.max(1, values.length - 1)) * (w - l - r);
   const y = (v: number) => 8 + (1 - v / top) * (h - b - 8);
   const yr = (p: number) => 8 + (1 - p / 100) * (h - b - 8);
@@ -45,7 +49,7 @@ export function TrendChart({
         <g key={t}>
           <line x1={l} x2={w - r} y1={y(t)} y2={y(t)} stroke="var(--color-line)" strokeDasharray={t ? "3 4" : undefined} />
           <text x={l - 8} y={y(t) + 4} textAnchor="end" className="fill-muted text-[11px]">
-            {t}
+            {tick.format(t)}
           </text>
           {rate && (
             <text x={w - r + 8} y={y(t) + 4} className="fill-muted text-[11px]">
@@ -74,8 +78,8 @@ export function TrendChart({
 
 /** Vertical bars with the value on top and a name underneath. */
 export function BarChart({ bars, label }: { bars: { name: string; value: number; color: string }[]; label: string }) {
-  const [w, h, l, b] = [520, 180, 28, 26];
   const top = Math.max(4, Math.ceil(Math.max(0, ...bars.map((x) => x.value)) / 4) * 4);
+  const [w, h, l, b] = [520, 180, margin(top), 26];
   const y = (v: number) => 18 + (1 - v / top) * (h - b - 18);
   const slot = (w - l - 8) / Math.max(1, bars.length);
   return (
@@ -84,7 +88,7 @@ export function BarChart({ bars, label }: { bars: { name: string; value: number;
         <g key={k}>
           <line x1={l} x2={w - 8} y1={y((top / 4) * k)} y2={y((top / 4) * k)} stroke="var(--color-line)" strokeDasharray={k ? "3 4" : undefined} />
           <text x={l - 8} y={y((top / 4) * k) + 4} textAnchor="end" className="fill-muted text-[11px]">
-            {(top / 4) * k}
+            {tick.format((top / 4) * k)}
           </text>
         </g>
       ))}
@@ -122,7 +126,7 @@ export function Donut({ parts, total, caption }: { parts: { value: number; color
           at += len;
           return el;
         })}
-      <text x="50" y="50" textAnchor="middle" className="fill-ink font-display text-[15px] font-bold">
+      <text x="50" y="50" textAnchor="middle" className="fill-ink font-display font-bold" style={{ fontSize: Math.min(15, 108 / total.length) }}>
         {total}
       </text>
       <text x="50" y="63" textAnchor="middle" className="fill-muted text-[8px]">

@@ -109,5 +109,7 @@ export const LIFECYCLE: Record<string, string> = {
 
 export const fmtViews = (n: number | null | undefined) =>
   n == null ? "unknown" : new Intl.NumberFormat("en-IN", { notation: "compact" }).format(n);
+/** "1 view", "12K views", "unknown views". */
+export const viewCount = (n: number | null | undefined) => `${fmtViews(n)} ${n === 1 ? "view" : "views"}`;
 export const fmtRatio = (r: number | null | undefined) => (r == null ? "no baseline yet" : `${r.toFixed(1)}× usual`);
 export const fmtShare = (r: number | null | undefined) => (r == null ? "unknown" : `${(r * 100).toFixed(1)}%`);

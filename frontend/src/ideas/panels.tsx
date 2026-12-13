@@ -348,7 +348,7 @@ export function AiEdit({ idea, busy, selection }: Omit<Panel, "locked"> & { sele
       </label>
       <div className="flex flex-wrap gap-2">
         {QUICK.map((q) => (
-          <button key={q} type="button" className="rounded-full bg-raise px-3 py-1 text-sm" onClick={() => setInstruction(q)}>
+          <button key={q} type="button" className="press rounded-full bg-raise px-3 py-1 text-sm" onClick={() => setInstruction(q)}>
             {q}
           </button>
         ))}

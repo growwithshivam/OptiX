@@ -55,7 +55,7 @@ function Board({ creatorId }: { creatorId: string }) {
               </h2>
               {items.length === 0 && <p className="hint text-xs">None</p>}
               {items.map((j) => (
-                <Link key={j.id} to={`/jobs/${j.id}`} className="panel block space-y-1 p-3 hover:border-action">
+                <Link key={j.id} to={`/jobs/${j.id}`} className="panel press block space-y-1 p-3 hover:border-action">
                   <span className="block text-sm font-medium">{j.topic}</span>
                   <span className="hint block text-xs">
                     v{j.version} · {j.target_seconds}s

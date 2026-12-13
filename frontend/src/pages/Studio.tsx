@@ -62,7 +62,7 @@ export function StudioPage() {
         <span className="icon-chip">
           <Clapperboard aria-hidden="true" />
         </span>
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 basis-56">
           <h1 id="studio-h" className="text-2xl font-bold tracking-tight">
             Creator Studios
           </h1>
@@ -105,7 +105,7 @@ export function StudioPage() {
                   <li key={k.kind}>
                     <button
                       type="button"
-                      className="panel flex h-full w-full items-start gap-3 p-4 text-left hover:border-action/40 hover:bg-raise disabled:opacity-60"
+                      className="panel press [--press:0.985] flex h-full w-full items-start gap-3 p-4 text-left hover:border-action/40 hover:bg-raise disabled:opacity-60"
                       disabled={!overview.data || start.isPending}
                       onClick={() => start.mutate({ kind: k.kind })}
                     >
@@ -381,7 +381,7 @@ function Explore({ local }: { local: boolean }) {
 function Tile({ to, icon: Icon, title, about }: { to: string; icon: LucideIcon; title: string; about: string }) {
   return (
     <li>
-      <Link to={to} className="panel flex h-full gap-3 p-4 hover:border-action/40 hover:bg-raise">
+      <Link to={to} className="panel press [--press:0.985] flex h-full gap-3 p-4 hover:border-action/40 hover:bg-raise">
         <Icon aria-hidden="true" className="size-6 shrink-0 text-action" />
         <span>
           <span className="block font-semibold">{title}</span>

@@ -38,8 +38,8 @@ function Row({ m, all, ws, can }: { m: Module; all: Module[]; ws: string; can: b
           className="group flex min-h-11 shrink-0 items-center gap-3 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-60"
         >
           <span aria-hidden="true">{m.on ? "On" : "Off"}</span>
-          <span aria-hidden="true" className="flex h-6 w-11 items-center rounded-full border border-line bg-well p-0.5 transition-colors group-aria-checked:border-action group-aria-checked:bg-action">
-            <span className="size-4.5 rounded-full bg-muted transition-transform group-aria-checked:translate-x-5 group-aria-checked:bg-on-action" />
+          <span aria-hidden="true" className="flex h-6 w-11 items-center rounded-full border border-control bg-well p-0.5 transition-colors group-aria-checked:border-action group-aria-checked:bg-action">
+            <span className="size-4.5 rounded-full bg-muted transition-transform ease-out group-aria-checked:translate-x-5 group-aria-checked:bg-on-action" />
           </span>
         </button>
       </div>

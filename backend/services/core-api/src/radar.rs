@@ -642,7 +642,7 @@ fn explain(
     }
     if let Some(v) = c.velocity {
         parts.push(format!(
-            "median velocity in the {}th percentile of its cohort",
+            "median velocity at percentile {} of its cohort",
             (v * 100.0).round() as i64
         ));
     }

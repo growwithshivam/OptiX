@@ -7,6 +7,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import "../auth.css";
 import { ApiError, endpoints, type AccountType } from "../api/client";
 import { authApi, safeNext } from "../api/auth";
+import { Mark } from "../components/Brand";
 import { takeInvite } from "../lib/invite";
 import { messageOf } from "../lib/notify";
 import { ACCOUNT_TYPES, codeForm, emailForm, registerForm, resetForm, signInForm } from "../schemas/account";
@@ -39,11 +40,7 @@ function Frame({ chip, title, about, aside = "login", children }: { chip: string
 
 const Logo = () => (
   <Link className="auth-brand" to="/">
-    <span className="auth-brand__mark">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M5.5 5.5l13 13M18.5 5.5l-13 13" />
-      </svg>
-    </span>
+    <Mark />
     Opti X
   </Link>
 );
@@ -385,7 +382,7 @@ export function RegisterPage() {
           icon={Lock}
           type="password"
           autoComplete="new-password"
-          placeholder="Create a password (min. 8 characters)"
+          placeholder="At least 8 characters"
           error={errors.password?.message}
           field={form.register("password")}
         >

@@ -67,8 +67,6 @@
 
 /* ---------- Brand ---------- */
 .auth-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--auth-text); font-size: 20px; line-height: 28px; font-weight: 700; text-decoration: none; }
-.auth-brand__mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--auth-accent); color: var(--auth-on-accent); }
-.auth-brand__mark svg { width: 24px; height: 24px; stroke-width: 2; }
 .auth__card > .auth-brand { display: flex; width: max-content; margin: 0 auto 32px; }
 .auth--register .auth__card > .auth-brand { margin-bottom: 24px; }
 
@@ -94,8 +92,6 @@
 
 .auth--register .auth-panel { justify-content: flex-start; gap: 0; padding: 32px; }
 .auth--register .auth-panel .auth-brand { align-self: flex-start; margin: 0; font-size: 18px; }
-.auth--register .auth-panel .auth-brand__mark { width: 36px; height: 36px; }
-.auth--register .auth-panel .auth-brand__mark svg { width: 20px; height: 20px; }
 .auth--register .auth-panel__eyebrow { margin-bottom: 10px; }
 .auth--register .auth-panel__title { margin-bottom: 10px; font-size: 30px; line-height: 1.12; }
 .auth--register .auth-panel__lead { font-size: 14px; }
@@ -193,9 +189,9 @@
 .auth-meter[data-level='2'] i:nth-child(-n + 2),
 .auth-meter[data-level='3'] i:nth-child(-n + 3) { background: currentColor; }
 
-.auth-submit { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 12px; border: 0; border-radius: var(--auth-radius-control); background: var(--auth-accent); color: var(--auth-on-accent); box-shadow: 0 0 20px -5px rgb(var(--auth-accent-rgb) / 0.4); font-size: 15px; line-height: 1.5; font-weight: 700; cursor: pointer; transition: transform 150ms, opacity 150ms; }
-.auth-submit:hover { transform: scale(1.01); }
-.auth-submit:active { transform: scale(0.99); }
+.auth-submit { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 12px; border: 0; border-radius: var(--auth-radius-control); background: var(--auth-accent); color: var(--auth-on-accent); box-shadow: 0 0 20px -5px rgb(var(--auth-accent-rgb) / 0.4); font-size: 15px; line-height: 1.5; font-weight: 700; cursor: pointer; transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), opacity 150ms; }
+@media (hover: hover) and (pointer: fine) { .auth-submit:hover { transform: scale(1.01); } }
+.auth-submit:active { transform: scale(0.97); }
 .auth-submit[aria-disabled='true'] { opacity: 0.5; cursor: progress; transform: none; }
 .auth-submit[aria-disabled='true']::before { content: ''; width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: auth-spin 1s linear infinite; }
 @keyframes auth-spin { to { transform: rotate(360deg); } }

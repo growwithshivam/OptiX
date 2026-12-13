@@ -370,7 +370,7 @@ function AgentGrid({ listed, children }: { listed: Skill[]; children: ReactNode 
           <li
             key={label}
             aria-label={`${label}: ${n}`}
-            className="flex items-center gap-3 px-3"
+            className="flex items-center gap-3 px-3 max-sm:gap-2 max-sm:px-0"
           >
             <Icon aria-hidden="true" className={`size-6 shrink-0 ${color}`} />
             <span className="min-w-0">
@@ -476,7 +476,7 @@ function AgentGrid({ listed, children }: { listed: Skill[]; children: ReactNode 
             <li
               key={s.slug}
               aria-label={s.name}
-              className="panel flex flex-col gap-4 p-5 transition-colors hover:border-action/40"
+              className="panel flex flex-col gap-4 p-5"
             >
               <div className="flex items-start gap-3.5">
                 <span
@@ -571,7 +571,7 @@ function AgentGrid({ listed, children }: { listed: Skill[]; children: ReactNode 
         })}
       </ul>
       {shown.length === 0 && (
-        <p className="hint">No agent matches “{term.trim()}”.</p>
+        <p className="hint">{term.trim() ? `No agent matches “${term.trim()}”.` : "No agents here."}</p>
       )}
     </div>
   );

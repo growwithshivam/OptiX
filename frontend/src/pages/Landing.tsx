@@ -29,6 +29,8 @@ const CONTROLS: [string, string][] = [
   ["Media is private", "Previews open through links that expire after a short time."],
   ["One switch stops everything", "An owner can stop all new work at once, and resume when ready."],
 ];
+/** The same curve as --ease-out in index.css; Motion needs it as numbers. */
+const EASE = [0.23, 1, 0.32, 1] as const;
 const STAGES = ["Research", "Script", "Storyboard", "Voice and visuals", "Render", "Quality check"];
 
 function Page({ title, about, children }: { title: string; about: string; children: ReactNode }) {
@@ -89,14 +91,14 @@ function Journey() {
           <div className="relative text-[13px] sm:text-[15px]">
             <span className="absolute top-3 bottom-8 left-[9px] w-px bg-line" />
             {STAGES.map((s, i) => (
-              <motion.p key={s} initial={{ opacity: 0.25 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 + i * 0.28, duration: 0.25 }} className="relative flex items-center gap-3 py-1.5 sm:py-2">
+              <motion.p key={s} initial={{ opacity: 0.25 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 + i * 0.12, duration: 0.25, ease: EASE }} className="relative flex items-center gap-3 py-1.5 sm:py-2">
                 <span className="grid size-[19px] shrink-0 place-items-center rounded-full border border-line bg-surface text-action">
                   <Check className="size-3" strokeWidth={3} />
                 </span>
                 {s}
               </motion.p>
             ))}
-            <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.1, duration: 0.3 }} className="relative mt-3 flex items-center gap-2.5 rounded-xl bg-action p-2.5 font-bold text-on-action sm:p-3">
+            <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: 0.3, ease: EASE }} className="relative mt-3 flex items-center gap-2.5 rounded-xl bg-action p-2.5 font-bold text-on-action sm:p-3">
               <CircleCheck className="size-5 shrink-0" />
               Your approval
             </motion.p>

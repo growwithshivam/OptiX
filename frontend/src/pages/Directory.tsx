@@ -1,6 +1,6 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CircleCheck, Clock, Contact, Mail, Phone, Trash2, Upload, Users, X } from "lucide-react";
-import { useDeferredValue, useState } from "react";
+import { useDeferredValue, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { endpoints, inr, ist } from "../api/client";
 import { directory, isCreatorOps, type DirectoryCreator, type DirectoryStatus, type Filters } from "../api/directory";
@@ -238,7 +238,10 @@ export function DirectoryPage() {
   const can = isCreatorOps(me.data);
   const [f, setF] = useState<Filters>({});
   const [offset, setOffset] = useState(0);
+  // Closing keeps the creator, so the panel still has its content while it slides away.
   const [openId, setOpenId] = useState<string>();
+  const [open, setOpen] = useState(false);
+  const opener = useRef<HTMLButtonElement>(null);
   const wanted = useDeferredValue(f);
   const qc = useQueryClient();
   const list = useQuery({ queryKey: ["directory", wanted, offset], queryFn: () => directory.list(wanted, offset), placeholderData: keepPreviousData });
@@ -330,7 +333,11 @@ export function DirectoryPage() {
                   {d.items.map((c) => (
                     <tr key={c.id} className="hover:bg-raise/50">
                       <th scope="row" className="px-4 py-2 font-normal">
-                        <button type="button" className="min-h-9 text-left" aria-label={`Open ${c.display_name}`} onClick={() => setOpenId(c.id)}>
+                        <button type="button" className="min-h-9 text-left" aria-label={`Open ${c.display_name}`} onClick={(e) => {
+                            opener.current = e.currentTarget;
+                            setOpenId(c.id);
+                            setOpen(true);
+                          }}>
                           <span className="flex flex-wrap items-center gap-2 font-semibold">
                             <span className="underline-offset-2 hover:underline">{c.display_name}</span> {c.demo && <Demo />}
                           </span>
@@ -372,10 +379,10 @@ export function DirectoryPage() {
           </div>
         </>
       )}
-      <Sheet open={!!shown} onOpenChange={(o) => !o && setOpenId(undefined)}>
+      <Sheet open={open && !!shown} onOpenChange={setOpen}>
         {shown && (
-          <SheetContent title={shown.display_name} className="inset-y-0 right-0 w-[min(100vw,28rem)] gap-5 overflow-y-auto border-l border-line bg-surface p-5">
-            <Detail key={shown.id + shown.updated_at} c={shown} can={can} close={() => setOpenId(undefined)} />
+          <SheetContent side="right" onCloseAutoFocus={() => opener.current?.focus()} title={shown.display_name} className="inset-y-0 right-0 w-[min(100vw,28rem)] gap-5 overflow-y-auto border-l border-line bg-surface p-5">
+            <Detail key={shown.id + shown.updated_at} c={shown} can={can} close={() => setOpen(false)} />
           </SheetContent>
         )}
       </Sheet>

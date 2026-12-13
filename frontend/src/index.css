@@ -67,6 +67,9 @@
   --color-focus: #1d283a;
   --radius-md: 10px;
   --radius-lg: 16px;
+  /* Stronger than the browser's own curves, so a short movement still reads as quick. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .dark-scope {
@@ -113,6 +116,12 @@ h3 {
   }
 }
 
+/* Sliders and checkboxes take the accent of the theme, not the browser's blue. */
+:root,
+.dark-scope {
+  accent-color: var(--color-action);
+}
+
 body {
   @apply bg-paper font-sans text-[15px] leading-normal text-ink antialiased;
 }
@@ -122,10 +131,21 @@ body {
   outline-offset: 2px;
 }
 
+/* Anything you press gives a little. Large cards set --press closer to 1: the same scale moves them further. */
+@utility press {
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    scale 150ms var(--ease-out);
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled) {
+      scale: var(--press, 0.97);
+    }
+  }
+}
 @utility btn {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold
-    transition-[background-color,transform] duration-100 active:translate-y-px
-    disabled:cursor-not-allowed disabled:opacity-50 disabled:active:translate-y-0;
+  @apply press inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold
+    disabled:cursor-not-allowed disabled:opacity-50;
 }
 /* Components live in a layer so a utility on the element (pl-10, mt-0, rounded-xl) wins over them. */
 @layer components {
@@ -203,7 +223,7 @@ textarea.field {
 }
 /* Filter chips with counts (All 12 · Active 8). */
 .chip {
-  @apply inline-flex min-h-9 items-center gap-2 rounded-full border border-line bg-surface px-3.5 text-sm font-medium text-ink hover:bg-raise;
+  @apply press inline-flex min-h-9 items-center gap-2 rounded-full border border-line bg-surface px-3.5 text-sm font-medium text-ink hover:bg-raise;
 }
 .chip[aria-pressed="true"],
 .chip[aria-current="page"] {
@@ -236,22 +256,70 @@ textarea.field {
   @apply block text-[11px] font-semibold tracking-[0.14em] text-muted uppercase;
 }
 
-/* Menus and popovers open with a short rise. */
-.menu-in {
-  animation: menu-in 140ms ease-out;
+/* Everything that opens over the page. --from is where it comes from and goes back to; leaving is quicker. */
+.pop,
+.modal,
+.sheet,
+.veil {
+  animation: show 200ms var(--ease-out);
 }
-@keyframes menu-in {
+:is(.pop, .modal, .sheet, .veil)[data-state="closed"] {
+  animation: hide 140ms var(--ease-out) forwards;
+  pointer-events: none;
+}
+/* A menu grows out of its button; a dialog belongs to the whole page, so it grows from its centre. */
+.pop {
+  --from: scale(0.97);
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+  animation-duration: 150ms;
+}
+.pop[data-state="closed"] {
+  animation-duration: 100ms;
+}
+.modal {
+  --from: scale(0.97);
+}
+.sheet[data-side] {
+  --fade: 1;
+  animation-duration: 300ms;
+  animation-timing-function: var(--ease-drawer);
+}
+.sheet[data-side][data-state="closed"] {
+  animation-duration: 200ms;
+}
+.sheet[data-side="left"] {
+  --from: translateX(-100%);
+}
+.sheet[data-side="right"] {
+  --from: translateX(100%);
+}
+@keyframes show {
   from {
-    opacity: 0;
-    transform: translateY(-4px);
+    opacity: var(--fade, 0);
+    transform: var(--from, none);
+  }
+}
+@keyframes hide {
+  to {
+    opacity: var(--fade, 0);
+    transform: var(--from, none);
   }
 }
 
+/* Less motion, not none: fades and colours stay because they explain a change; movement goes. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    transition-duration: 0ms !important;
-    animation-duration: 0ms !important;
+    transition-property: opacity, color, background-color, border-color !important;
+  }
+  .pop,
+  .modal,
+  .sheet[data-side] {
+    --from: none;
+    --fade: 0;
+  }
+  .animate-spin {
+    animation-duration: 3s;
   }
 }

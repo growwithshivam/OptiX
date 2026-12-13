@@ -72,9 +72,9 @@ function ProviderCard({ p, mock }: { p: ProviderStatus; mock: boolean }) {
         </li>
       </ul>
       <div className="mt-auto">
-        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-raise text-sm font-semibold text-action hover:brightness-95">
+        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="press flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-raise text-sm font-semibold text-action hover:brightness-95">
           How to connect
-          <ChevronDown aria-hidden="true" className={`size-4 transition-transform ${open ? "rotate-180" : ""}`} />
+          <ChevronDown aria-hidden="true" className={`size-4 transition-transform ease-out ${open ? "rotate-180" : ""}`} />
         </button>
         {open && (
           <p className="mt-3 text-sm text-muted">

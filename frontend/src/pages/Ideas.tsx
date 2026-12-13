@@ -79,7 +79,7 @@ function IdeaEditor({ id }: { id: string }) {
   const err = save.error ?? gen.error ?? make.error ?? archive.error;
   return (
     <article aria-labelledby="idea-h" className="space-y-4">
-      <Link to="/ideas" className="hint underline">
+      <Link to="/ideas" className="hint inline-block underline">
         ← All ideas
       </Link>
       <div className="flex flex-wrap items-center gap-3">

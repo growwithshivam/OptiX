@@ -83,7 +83,7 @@ export function NewJobPage() {
           The script follows its structure in new words. <Link to="/jobs/new" className="underline">Start blank</Link>
         </p>
       )}
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,36rem)_minmax(0,1fr)]">
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,36rem)_minmax(0,1fr)]">
       <form onSubmit={submit} className="panel space-y-5 p-5" noValidate>
         <div>
           <label htmlFor="brand" className="label">

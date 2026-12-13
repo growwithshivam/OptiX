@@ -163,7 +163,7 @@ function Editor({ p }: { p: StudioProjectDetail }) {
         </div>
       </div>
       <Timeline edit={edit} assets={p.assets} picked={picked} pick={pick} />
-      <p className="hint">Keys: Space plays, S splits, Delete removes the selected clip, arrows move one frame (with Shift, one second), Ctrl+Z undoes.</p>
+      <p className="hint pointer-coarse:hidden">Keys: Space plays, S splits, Delete removes the selected clip, arrows move one frame (with Shift, one second), Ctrl+Z undoes.</p>
     </section>
   );
 }
@@ -188,7 +188,7 @@ function Title({ id, title }: { id: string; title: string }) {
     return <input autoFocus aria-label="Project name" maxLength={120} className="field mt-0 w-64" value={name} onChange={(e) => setName(e.target.value)} onBlur={done} onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()} />;
   return (
     <>
-      <h1 id="project-h" className="max-w-72 truncate text-xl font-bold">
+      <h1 id="project-h" title={title} className="max-w-72 truncate text-xl font-bold xl:max-w-md">
         {name}
       </h1>
       <button type="button" className="grid size-9 place-items-center rounded-md text-muted hover:bg-raise hover:text-ink" aria-label="Rename project" onClick={() => setEditing(true)}>

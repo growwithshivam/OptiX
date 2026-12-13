@@ -49,7 +49,7 @@ export function StylePanel({ edit }: { edit: Edit }) {
             <button
               type="button"
               aria-pressed={s.template === t.name}
-              className={`w-full rounded-md border-2 p-2 text-left ${s.template === t.name ? "border-action" : "border-line hover:border-action/40"}`}
+              className={`press w-full rounded-md border-2 p-2 text-left ${s.template === t.name ? "border-action" : "border-line hover:border-action/40"}`}
               onClick={() => set(t.style)}
             >
               <span

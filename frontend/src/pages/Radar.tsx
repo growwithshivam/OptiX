@@ -1,10 +1,10 @@
-import { safeHref } from "../lib/utils";
+import { safeHref, shortLink } from "../lib/utils";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { endpoints, ist, PLATFORM } from "../api/client";
-import { fmtRatio, fmtShare, fmtViews, LIFECYCLE, radar, type Breakdown, type ContentDetail, type EvidenceItem, type Opportunity } from "../api/radar";
-import { Confidence, Sparkline, Synthetic } from "../components/RadarBits";
+import { fmtRatio, fmtShare, fmtViews, LIFECYCLE, radar, viewCount, type Breakdown, type ContentDetail, type EvidenceItem, type Opportunity } from "../api/radar";
+import { Confidence, CreatorCell, Measured, Sparkline, Synthetic, VideoCell } from "../components/RadarBits";
 import { ViewTabs } from "../components/ui/view-tabs";
 import { useCreatorId } from "../creator";
 import { VARIABLES } from "../ideas/variables";
@@ -128,8 +128,7 @@ function Opportunities() {
                   {o.title}
                 </Link>
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span className="text-sm">{LIFECYCLE[o.lifecycle ?? "insufficient"]}</span>
-                  <Confidence label={o.confidence_label} />
+                  <Measured stage={o.lifecycle} confidence={o.confidence_label} />
                   <span className="hint">{o.evidence_count} {o.evidence_count === 1 ? "item" : "items"}</span>
                   {o.stale && <span className="text-sm text-wait">Data over 48 h old</span>}
                   <Synthetic on={o.synthetic} />
@@ -149,12 +148,16 @@ function Evidence({ items }: { items: { id?: string; url: string; title: string 
     <ul className="divide-y divide-line">
       {items.map((e) => (
         <li key={e.url} className="py-2 text-sm">
-          <a href={safeHref(e.url)} target="_blank" rel="noreferrer" className="font-medium underline">
-            {e.title ?? e.url}
+          <a href={safeHref(e.url)} target="_blank" rel="noreferrer" title={e.title ? undefined : e.url} className="font-medium underline">
+            <bdi>{e.title ?? shortLink(e.url)}</bdi>
           </a>
           <span className="hint ml-2">
-            {e.creator ? `${e.creator} · ` : ""}
-            {fmtViews(e.views)} views · {fmtRatio(e.ratio)}
+            {e.creator && (
+              <>
+                <bdi>{e.creator}</bdi> ·{" "}
+              </>
+            )}
+            {viewCount(e.views)} · {fmtRatio(e.ratio)}
             {e.published_at ? ` · ${ist(e.published_at).split(",")[0]}` : ""}
           </span>{" "}
           <Synthetic on={e.synthetic} />
@@ -202,7 +205,7 @@ function OpportunityDetail({ id }: { id: string }) {
   const comps = (o.components ?? {}) as Record<string, number | null>;
   return (
     <article aria-labelledby="opp-h" className="space-y-4">
-      <Link to="/radar" className="hint underline">
+      <Link to="/radar" className="hint inline-block underline">
         ← All opportunities
       </Link>
       <div className="panel space-y-3 p-5">
@@ -214,8 +217,7 @@ function OpportunityDetail({ id }: { id: string }) {
           <Synthetic on={o.synthetic} />
         </div>
         <p className="flex flex-wrap gap-x-3 text-sm">
-          <span>{LIFECYCLE[o.lifecycle ?? "insufficient"]}</span>
-          <Confidence label={o.confidence_label} />
+          <Measured stage={o.lifecycle} confidence={o.confidence_label} />
           <span className="hint">
             {o.scoring_version ?? "not scored"}
             {o.measured_at ? ` · measured ${ist(o.measured_at)} IST` : ""}
@@ -223,11 +225,11 @@ function OpportunityDetail({ id }: { id: string }) {
         </p>
         {o.explanation && <p className="text-sm">{o.explanation}</p>}
         {Object.keys(comps).length > 0 && (
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm sm:grid-cols-3">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm wrap-break-word sm:grid-cols-3">
             {Object.entries(COMPONENT_NAMES).map(([k, name]) => (
               <div key={k} className="flex justify-between gap-2">
                 <dt className="text-muted">{name}</dt>
-                <dd>{comps[k] == null ? "unknown" : `${Math.round((comps[k] as number) * 100)}%`}</dd>
+                <dd className="shrink-0">{comps[k] == null ? "unknown" : `${Math.round((comps[k] as number) * 100)}%`}</dd>
               </div>
             ))}
           </dl>
@@ -359,11 +361,11 @@ const FEED_FILTERS: [key: string, label: string, options: [string, string][]][] 
 
 function Select({ id, label, value, onChange, children }: { id: string; label: string; value: string; onChange: (v: string) => void; children: ReactNode }) {
   return (
-    <div>
+    <div className="max-w-full">
       <label htmlFor={id} className="label">
         {label}
       </label>
-      <select id={id} className="field w-auto" value={value} onChange={(e) => onChange(e.target.value)}>
+      <select id={id} className="field w-auto max-w-full" value={value} onChange={(e) => onChange(e.target.value)}>
         {children}
       </select>
     </div>
@@ -454,7 +456,7 @@ function FeedFilters() {
             <button type="button" className="min-h-9 px-3 font-medium" aria-pressed={query === params.toString()} onClick={() => setParams(query)}>
               {n}
             </button>
-            <button type="button" className="min-h-9 pr-3 text-muted" aria-label={`Remove the saved filter ${n}`} onClick={() => setFeeds(user, saved.filter((f) => f[0] !== n))}>
+            <button type="button" className="min-h-9 shrink-0 pr-3 text-muted" aria-label={`Remove the saved filter ${n}`} onClick={() => setFeeds(user, saved.filter((f) => f[0] !== n))}>
               ×
             </button>
           </span>
@@ -487,7 +489,7 @@ function Outliers() {
       )}
       {!!q.data?.items.length && (
         <div className="panel overflow-x-auto">
-          <table className="w-full text-left text-sm">
+          <table className="w-full text-left text-sm wrap-break-word">
             <caption className="sr-only">Videos doing better than their creator's usual</caption>
             <thead className="text-muted">
               <tr>
@@ -504,12 +506,17 @@ function Outliers() {
               {q.data.items.map((o) => (
                 <tr key={o.content_item_id}>
                   <td className="p-3">
-                    <Link to={`/radar/content/${o.content_item_id}`} state={{ feed: params.toString() }} className="underline">
-                      {o.title ?? o.url}
-                    </Link>{" "}
-                    <Synthetic on={o.synthetic} />
+                    <VideoCell video={o}>
+                      {(text, look) => (
+                        <Link to={`/radar/content/${o.content_item_id}`} state={{ feed: params.toString() }} className={look}>
+                          {text}
+                        </Link>
+                      )}
+                    </VideoCell>
                   </td>
-                  <td className="p-3">{o.creator ?? "unknown"}</td>
+                  <td className="p-3">
+                    <CreatorCell name={o.creator} />
+                  </td>
                   <td className="p-3 text-right tabular-nums">{fmtViews(o.score.latest_views)}</td>
                   <td className="p-3 text-right tabular-nums">{fmtShare(o.engagement_rate)}</td>
                   <td className="p-3">
@@ -716,13 +723,13 @@ function ContentView({ id }: { id: string }) {
   const structure = (a?.structure ?? []) as string[];
   return (
     <article aria-labelledby="ci-h" className="space-y-4">
-      <Link to={`/radar/outliers${feed ? `?${feed}` : ""}`} className="hint underline">
+      <Link to={`/radar/outliers${feed ? `?${feed}` : ""}`} className="hint inline-block underline">
         ← Outliers
       </Link>
       <div className="panel space-y-2 p-5">
         <div className="flex flex-wrap items-center gap-3">
           <h2 id="ci-h" className="text-xl font-semibold">
-            {c.title ?? c.url}
+            {c.title ?? shortLink(c.url)}
           </h2>
           <Synthetic on={c.synthetic} />
         </div>
@@ -734,29 +741,31 @@ function ContentView({ id }: { id: string }) {
           </a>
         </p>
         <Sparkline points={pts} label={`Views over time: ${pts.map((p) => fmtViews(p[1])).join(", ")}`} />
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <caption className="sr-only">Metric readings</caption>
-            <thead className="text-muted">
-              <tr>
-                <th className="p-2 font-medium">Read at (IST)</th>
-                <th className="p-2 text-right font-medium">Views</th>
-                <th className="p-2 text-right font-medium">Likes</th>
-                <th className="p-2 text-right font-medium">Comments</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {c.metrics.map((m) => (
-                <tr key={m.captured_at}>
-                  <td className="p-2">{ist(m.captured_at)}</td>
-                  <td className="p-2 text-right tabular-nums">{fmtViews(m.views)}</td>
-                  <td className="p-2 text-right tabular-nums">{fmtViews(m.likes)}</td>
-                  <td className="p-2 text-right tabular-nums">{fmtViews(m.comments)}</td>
+        {c.metrics.length > 0 && (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm wrap-break-word">
+              <caption className="sr-only">Metric readings</caption>
+              <thead className="text-muted">
+                <tr>
+                  <th className="p-2 font-medium">Read at (IST)</th>
+                  <th className="p-2 text-right font-medium">Views</th>
+                  <th className="p-2 text-right font-medium">Likes</th>
+                  <th className="p-2 text-right font-medium">Comments</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {c.metrics.map((m) => (
+                  <tr key={m.captured_at}>
+                    <td className="p-2 whitespace-nowrap">{ist(m.captured_at)}</td>
+                    <td className="p-2 text-right tabular-nums">{fmtViews(m.views)}</td>
+                    <td className="p-2 text-right tabular-nums">{fmtViews(m.likes)}</td>
+                    <td className="p-2 text-right tabular-nums">{fmtViews(m.comments)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
       <section aria-labelledby="an-h" className="panel space-y-2 p-5">
         <h3 id="an-h" className="font-semibold">
@@ -836,7 +845,7 @@ function TopicView({ id }: { id: string }) {
   const c = q.data;
   return (
     <article aria-labelledby="tc-h" className="space-y-4">
-      <Link to="/radar/topics" className="hint underline">
+      <Link to="/radar/topics" className="hint inline-block underline">
         ← All topics
       </Link>
       <div className="panel space-y-2 p-5">
@@ -859,7 +868,7 @@ function TopicView({ id }: { id: string }) {
         {!c.history.length ? (
           <p className="hint">Not scored yet.</p>
         ) : (
-          <table className="w-full text-left text-sm">
+          <table className="w-full text-left text-sm wrap-break-word">
             <thead className="text-muted">
               <tr>
                 <th className="p-2 font-medium">Measured (IST)</th>
@@ -872,7 +881,7 @@ function TopicView({ id }: { id: string }) {
             <tbody className="divide-y divide-line">
               {c.history.slice(0, 30).map((h) => (
                 <tr key={`${h.computed_at}-${h.platform}-${h.brand_id}`}>
-                  <td className="p-2">{ist(h.computed_at)}</td>
+                  <td className="p-2 whitespace-nowrap">{ist(h.computed_at)}</td>
                   <td className="p-2">{PLATFORM[h.platform] ?? h.platform}</td>
                   <td className="p-2 text-right tabular-nums">{h.score == null ? "–" : Math.round(h.score)}</td>
                   <td className="p-2">
@@ -912,7 +921,7 @@ export function RadarPage() {
       <Opportunities />
     );
   return (
-    <section aria-labelledby="radar-h" className="space-y-6">
+    <section aria-labelledby="radar-h" className="space-y-6 wrap-anywhere">
       <Header current={current} />
       {body}
     </section>

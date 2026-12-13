@@ -75,7 +75,7 @@ export function RunsPage() {
       )}
       {items.length > 0 && (
         <>
-          <ul aria-label="Run numbers" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <ul aria-label="Run numbers" className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
             <Kpi icon={ListChecks} hue="action" label="Runs" value={items.length} />
             <Kpi icon={Play} hue="blue" label="Running" value={count("active")} />
             <Kpi icon={Hourglass} hue="amber" label="Waiting for approval" value={count("awaiting_approval")} />
@@ -164,10 +164,12 @@ export function RunDetailPage() {
           All runs
         </Link>
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <p className="eyebrow">Agents</p>
-          <h1 id="run-h" className="page-title">
-            {r.objective}
-          </h1>
+          <div className="min-w-0">
+            <p className="eyebrow">Agents</p>
+            <h1 id="run-h" className="page-title">
+              {r.objective}
+            </h1>
+          </div>
           <span className="text-sm font-semibold">{RUN_TEXT[r.status] ?? r.status}</span>
         </div>
         <p className="hint">

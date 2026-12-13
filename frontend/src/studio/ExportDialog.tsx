@@ -29,7 +29,7 @@ export function ExportDialog({ id, edit, rev, runs }: { id: string; edit: Edit; 
       <SheetTrigger className="btn-primary">
         <Film aria-hidden="true" className="size-4" /> Export
       </SheetTrigger>
-      <SheetContent title="Export" className="inset-y-0 right-0 w-[min(100vw,26rem)] gap-5 overflow-y-auto border-l border-line bg-surface p-5">
+      <SheetContent side="right" title="Export" className="inset-y-0 right-0 w-[min(100vw,26rem)] gap-5 overflow-y-auto border-l border-line bg-surface p-5">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold">Export</h2>
           <SheetClose className="btn-secondary btn-icon" aria-label="Close export">

@@ -68,6 +68,9 @@ describe("creator directory", () => {
     expect(await screen.findByText(/need the Creator Ops duty/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Show contact details" })).toBeNull();
     expect(screen.queryByRole("link", { name: "Import creators" })).toBeNull();
+    // Closing puts the keyboard back on the row it came from.
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.getByRole("button", { name: "Open Asha Rao" })).toHaveFocus());
   });
 
   it("imports a file with the columns the person chose", async () => {

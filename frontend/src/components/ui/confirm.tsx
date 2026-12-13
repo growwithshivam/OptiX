@@ -26,8 +26,8 @@ export function Confirm({
     <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
       {children && <AlertDialog.Trigger asChild>{children}</AlertDialog.Trigger>}
       <AlertDialog.Portal>
-        <AlertDialog.Overlay className="fixed inset-0 z-40 bg-rail/70" />
-        <AlertDialog.Content className="panel menu-in fixed top-1/2 left-1/2 z-50 w-[min(92vw,26rem)] -translate-x-1/2 -translate-y-1/2 space-y-3 p-5 shadow-lg">
+        <AlertDialog.Overlay className="veil fixed inset-0 z-40 bg-rail/70" />
+        <AlertDialog.Content className="panel modal fixed top-1/2 left-1/2 z-50 w-[min(92vw,26rem)] -translate-x-1/2 -translate-y-1/2 space-y-3 p-5 wrap-anywhere shadow-lg">
           <AlertDialog.Title className="text-lg font-semibold">{title}</AlertDialog.Title>
           <AlertDialog.Description className="hint">{body}</AlertDialog.Description>
           <div className="flex flex-wrap justify-end gap-2 pt-2">

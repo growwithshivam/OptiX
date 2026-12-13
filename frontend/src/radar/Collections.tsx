@@ -85,7 +85,7 @@ export function Collections() {
                     <ul className="divide-y divide-line">
                       {rows.map((c) => (
                         <li key={c.id} className="flex items-center justify-between gap-3 py-2">
-                          <Link to={`/radar/collections/${c.id}`} className="min-w-0 truncate underline">
+                          <Link to={`/radar/collections/${c.id}`} className="min-w-0 underline">
                             {c.name}
                           </Link>
                           <span className="hint shrink-0">
@@ -138,7 +138,7 @@ export function CollectionView({ id }: { id: string }) {
   const error = takeOut.error ?? remove.error;
   return (
     <article aria-labelledby="co-h" className="space-y-4">
-      <Link to="/radar/collections" className="hint underline">
+      <Link to="/radar/collections" className="hint inline-block underline">
         ← All collections
       </Link>
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -151,7 +151,7 @@ export function CollectionView({ id }: { id: string }) {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button className="btn-secondary" disabled={!videos.length} onClick={() => saveCsv(`collection-${c.name.replace(/\W+/g, "-").toLowerCase()}.csv`, csvOf(shown))}>
+          <button className="btn-secondary" disabled={!videos.length} onClick={() => saveCsv(`collection-${c.name.replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").toLowerCase()}.csv`, csvOf(shown))}>
             Download CSV
           </button>
           <Confirm title={`Delete ${c.name}?`} body="The collection goes. The videos in it stay collected." action="Delete collection" onConfirm={() => remove.mutate()}>
@@ -228,7 +228,7 @@ export function CollectionPicker({ item }: { item: string }) {
       <div className="flex flex-wrap gap-x-5 gap-y-2">
         {q.data?.items.map((c) => (
           <label key={c.id} className="flex min-h-9 items-center gap-2 text-sm">
-            <input type="checkbox" checked={c.content_item_ids.includes(item)} disabled={set.isPending} onChange={(e) => set.mutate({ id: c.id, on: e.target.checked })} />
+            <input type="checkbox" className="shrink-0" checked={c.content_item_ids.includes(item)} disabled={set.isPending} onChange={(e) => set.mutate({ id: c.id, on: e.target.checked })} />
             {c.name}
           </label>
         ))}

@@ -101,7 +101,7 @@ export function BudgetPage() {
               ) : (
                 <div className="mt-3 flex flex-wrap items-center gap-5">
                   <Donut parts={providers} total={inr(spent.reduce((n, r) => n + r.amount_minor, 0))} caption="spent" />
-                  <ul className="min-w-0 flex-1 space-y-2 text-sm">
+                  <ul className="min-w-0 flex-1 basis-40 space-y-2 text-sm">
                     {providers.map((p) => (
                       <li key={p.name} className="flex items-center gap-2">
                         <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full" style={{ background: p.color }} />

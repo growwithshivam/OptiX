@@ -1,6 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bot, ChevronDown, ChevronsLeft, ChevronsRight, CircleCheck, Ellipsis, Handshake, Inbox, LayoutDashboard, LogOut, Menu, Moon, Plus, SquareKanban, Sun, UserRound, Wallet, X, type LucideIcon } from "lucide-react";
-import { MotionConfig, motion } from "motion/react";
 import { lazy, Suspense, useEffect, useId, useState, type ComponentType } from "react";
 import { Toaster } from "sonner";
 import { Navigate, NavLink, Route, Routes, useLocation, useNavigate, useNavigationType } from "react-router-dom";
@@ -99,7 +98,7 @@ function BudgetMeter() {
       <p className="text-xs tabular-nums text-muted">
         {inr(used)} of {inr(cap)}/month
       </p>
-      <NavLink to="/budget" aria-label="Budget this month: view usage" className="flex min-h-10 items-center justify-center gap-2 rounded-xl bg-action text-sm font-semibold text-on-action hover:bg-action-hover">
+      <NavLink to="/budget" aria-label="Budget this month: view usage" className="press flex min-h-10 items-center justify-center gap-2 rounded-xl bg-action text-sm font-semibold text-on-action hover:bg-action-hover">
         <Wallet aria-hidden="true" className="size-4" />
         View usage
       </NavLink>
@@ -210,7 +209,7 @@ function NavBody({ collapsed = false, switcher = false }: { collapsed?: boolean;
           >
             <Ellipsis aria-hidden="true" className="size-[18px] shrink-0" />
             <span className={label}>More</span>
-            <ChevronDown aria-hidden="true" className={`ml-auto size-4 transition-transform ${open ? "rotate-180" : ""} ${hide}`} />
+            <ChevronDown aria-hidden="true" className={`ml-auto size-4 transition-transform ease-out ${open ? "rotate-180" : ""} ${hide}`} />
           </button>
         )}
         {open && (
@@ -240,7 +239,7 @@ function Sidebar() {
   const toggleRail = useUi((s) => s.toggleRail);
   return (
     <aside
-      className={`dark-scope sticky top-0 hidden h-screen h-dvh shrink-0 border-r border-line bg-rail transition-[width] duration-200 lg:block ${
+      className={`dark-scope sticky top-0 hidden h-screen h-dvh shrink-0 border-r border-line bg-rail lg:block ${
         collapsed ? "w-[68px]" : "w-60"
       }`}
     >
@@ -283,6 +282,7 @@ function MenuSheet() {
         Menu
       </SheetTrigger>
       <SheetContent
+        side="left"
         title="Menu"
         className="dark-scope inset-y-0 left-0 w-[min(86vw,20rem)] gap-5 border-r border-line bg-rail p-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]"
       >
@@ -371,7 +371,8 @@ function TopBar() {
   const quiet = !stopped && !me.isError;
   return (
     <header className="sticky top-0 z-30 -mx-4 mb-5 flex min-h-14 items-center gap-2 border-b border-line bg-paper px-4 max-[359px]:gap-1 pt-[env(safe-area-inset-top)] sm:-mx-8 sm:px-8 lg:static lg:mx-0 lg:mb-6 lg:gap-3 lg:border-0 lg:bg-transparent lg:px-0 lg:pt-0">
-      <span className="lg:hidden">
+      {/* Phones show only the mark: the name and the four buttons do not fit side by side. */}
+      <span className="lg:hidden max-[449px]:[&_a>span]:sr-only">
         <Brand />
       </span>
       <div className="hidden w-full max-w-xl lg:mr-auto lg:block">
@@ -381,10 +382,10 @@ function TopBar() {
       <span className="lg:hidden">
         <SearchSheet />
       </span>
-      <p title={title} className={`flex min-h-9 items-center gap-2 rounded-full border border-line bg-surface text-xs font-medium ${quiet ? "shrink-0 px-2.5 min-[430px]:px-3" : "min-w-0 px-3"}`}>
+      <p title={title} className={`flex min-h-9 items-center gap-2 rounded-full border border-line bg-surface text-xs font-medium ${quiet ? "shrink-0 px-2.5 min-[500px]:px-3" : "min-w-0 px-3"}`}>
         <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${tone}`} />
         {/* Problems keep their words, cut short on a narrow phone; the full text stays in the title. */}
-        <span className={quiet ? "max-[429px]:sr-only" : "truncate"}>{text}</span>
+        <span className={quiet ? "max-[499px]:sr-only" : "truncate"}>{text}</span>
       </p>
       <span className="hidden lg:block">
         <CreatorSwitcher pill />
@@ -431,7 +432,7 @@ function UserMenu() {
   if (!person) return null;
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="grid size-11 shrink-0 place-items-center rounded-full bg-action text-sm font-bold text-on-action lg:size-10" aria-label={`Account: ${person.name}`}>
+      <DropdownMenuTrigger className="press grid size-11 shrink-0 place-items-center rounded-full bg-action text-sm font-bold text-on-action lg:size-10" aria-label={`Account: ${person.name}`}>
         {person.name.trim().slice(0, 1).toUpperCase() || <UserRound aria-hidden="true" className="size-4" />}
       </DropdownMenuTrigger>
       <DropdownMenuContent className="max-w-[calc(100vw-2rem)]">
@@ -622,8 +623,6 @@ function Shell() {
     };
   }, []);
   return (
-    // "user": people who ask their system for less motion get none.
-    <MotionConfig reducedMotion="user">
     <div className="min-h-screen min-h-dvh lg:flex">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 btn-secondary">
         Skip to content
@@ -640,7 +639,6 @@ function Shell() {
           <ConnectOldWorkspace />
           {/* Keyed by page: a crash is contained to the page, and moving to another page clears it. */}
           <ErrorBoundary key={pathname} what="this page">
-          <motion.div key={pathname} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.18, ease: "easeOut" }}>
           <Suspense fallback={<p role="status" className="hint">Loading…</p>}>
           {!on(module) ? <ModuleOff module={module} /> : <Routes>
             <Route path="/" element={<HomePage />} />
@@ -707,12 +705,10 @@ function Shell() {
             <Route path="*" element={<NotFound />} />
           </Routes>}
           </Suspense>
-          </motion.div>
           </ErrorBoundary>
         </div>
       </main>
       <Toaster theme={theme} position="bottom-right" richColors closeButton mobileOffset={{ bottom: "calc(5rem + env(safe-area-inset-bottom))" }} />
     </div>
-    </MotionConfig>
   );
 }

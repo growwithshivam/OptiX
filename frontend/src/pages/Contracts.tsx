@@ -408,10 +408,12 @@ export function ContractDetailPage() {
           All results
         </Link>
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <p className="eyebrow">Intelligence</p>
-          <h1 id="contract-h" className="page-title">
-            {c.title}
-          </h1>
+          <div className="min-w-0">
+            <p className="eyebrow">Intelligence</p>
+            <h1 id="contract-h" className="page-title">
+              {c.title}
+            </h1>
+          </div>
           <ContractStatus status={c.status} />
         </div>
         <p className="hint">{s.objective}</p>

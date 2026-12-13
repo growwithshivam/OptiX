@@ -234,13 +234,13 @@ function AgentDashboard({ creatorId, range }: { creatorId: string; range: number
         <Kpi icon={Zap} hue="lime" label="Videos started" value={jobsQ.data ? jobs.length : null} spark={daily(jobs, (j) => j.created_at).map((d) => d.length)} />
         <Kpi icon={CircleCheck} hue="blue" label="Success rate" value={pct(rate)} spark={runDays.map((d) => rateOf(d) ?? 0)} />
         <Kpi icon={Clock} hue="lime" label="Average run time" value={fmtSecs(avg)} spark={runDays.map((d) => mean(d.map(secs).filter((x): x is number => x != null)) ?? 0)} />
-        <li aria-label="Budget used this month" className="panel flex min-w-0 flex-col justify-between gap-3 p-5">
-          <span className="flex items-center gap-4">
+        <li aria-label="Budget used this month" className="panel flex min-w-0 flex-col justify-between gap-3 p-4 max-lg:col-span-2 sm:p-5">
+          <span className="flex gap-4 max-lg:items-center lg:flex-col">
             <span className="grid size-12 shrink-0 place-items-center rounded-2xl" style={{ color: HUES.action, background: `color-mix(in srgb, ${HUES.action} 12%, transparent)` }}>
               <Database aria-hidden="true" className="size-6" strokeWidth={1.8} />
             </span>
             <span className="min-w-0">
-              <span className="stat-value block">{inr(used)}</span>
+              <span className="stat-value block lg:text-2xl xl:text-xl">{inr(used)}</span>
               <span className="mt-1.5 block text-[15px] text-muted">of {inr(cap)} this month</span>
             </span>
           </span>

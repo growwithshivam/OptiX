@@ -482,7 +482,7 @@ export function HomePage() {
           <ol className="mt-3 grid gap-3 sm:grid-cols-3">
             {START_STEPS.filter(([to]) => on(moduleOf(to))).map(([to, title, about], i) => (
               <li key={to}>
-                <Link to={to} className="block h-full rounded-md border border-line p-4 hover:border-action">
+                <Link to={to} className="press block h-full rounded-md border border-line p-4 hover:border-action">
                   <span className="block font-semibold">
                     {i + 1}. {title}
                   </span>
@@ -495,7 +495,7 @@ export function HomePage() {
       )}
 
       {me.data?.creator && (
-        <Link to="/my-offers" className="panel flex min-h-11 flex-wrap items-center justify-between gap-3 p-4 hover:border-action">
+        <Link to="/my-offers" className="panel press [--press:0.985] flex min-h-11 flex-wrap items-center justify-between gap-3 p-4 hover:border-action">
           <span>
             <strong className="block">Your campaign offers</strong>
             <span className="hint">Answer offers, send drafts and see what you earned.</span>
